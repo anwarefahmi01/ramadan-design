@@ -1,0 +1,416 @@
+{
+  "categories": [
+    {
+      "id": "fridge",
+      "image": "assets/img/fridge-teal-thumb.webp",
+      "name": "أطقم الثلاجة وقوائم القضيان",
+      "story": "قائمة في الوسط وعناصر حولها بزليج وفانوس، باش ما تنساي حتى قضية والثلاجة تشعل."
+    },
+    {
+      "id": "spice",
+      "image": "assets/img/spice-green-thumb.webp",
+      "name": "ملصقات العلب والتوابل",
+      "story": "رأس الحانوت وكل علبة تعرف بلاصتها، بأسماء عربية واضحة تليق بكوزينة الدار."
+    },
+    {
+      "id": "decor",
+      "image": "assets/img/fridge-dates-thumb.webp",
+      "name": "زينة رمضان للدار",
+      "story": "هلال وفانوس ونجوم وأقواس قصبة للباب والحائط وركن الأتاي والقهوة."
+    },
+    {
+      "id": "bundles",
+      "image": "assets/img/fridge-pink-thumb.webp",
+      "name": "حزم كاملة للدار",
+      "story": "اجمعي الثلاجة والبرطمانات في ستايل واحد، من القضيان حتى صينية الأتاي."
+    }
+  ],
+  "products": [
+    {
+      "active": true,
+      "badge": "الأكثر طلبًا",
+      "category": "fridge",
+      "contents": [
+        "بطاقة قائمة رمضان مركزية",
+        "فانوس متدلٍّ بشريطين",
+        "هلال مزخرف بنجوم",
+        "برّاد أتاي أخضر وذهبي",
+        "صحن تمر بروح دقلة نور",
+        "مسجد",
+        "سبحة بهلال",
+        "فانوس جانبي",
+        "أطباق إفطار وشوربة وبوراك",
+        "صرّة هلال ولوحة سفلية"
+      ],
+      "description": "طقم تنظيم وزينة بروح الدار الجزائرية: بطاقة قائمة في الوسط تكتبي فيها واش خاصك، وحولها زليج وفانوس وهلال وعناصر مقصوصة تزيّن الكوزينة وتذكّرك بالقضيان قبل ما تخرجي للسوق.",
+      "digital": {
+        "available": true,
+        "format": "PDF",
+        "pages": null,
+        "paper": "ورق ملصقات أو كرتون حسب القطعة",
+        "price": null,
+        "size": "يُؤكَّد المقاس عند تحضير المنتج"
+      },
+      "featured": true,
+      "id": "fridge-teal-set",
+      "images": [
+        {
+          "alt": "طقم قائمة رمضان الأخضر والذهبي مركّب على باب ثلاجة",
+          "label": "الاستعمال على الثلاجة",
+          "src": "assets/img/fridge-teal-main.webp"
+        },
+        {
+          "alt": "العناصر العلوية من الطقم: إبريق وفانوس وهلال وصحن تمر",
+          "label": "الطقم كاملًا",
+          "src": "assets/img/fridge-teal-detail-top.webp"
+        },
+        {
+          "alt": "بطاقة قائمة رمضان المركزية بإطار أخضر وذهبي",
+          "label": "المحتويات",
+          "src": "assets/img/fridge-teal-detail-centre.webp"
+        },
+        {
+          "alt": "تفاصيل سفلية من الطقم: صرة هلال ولوحة وصحن شوربة",
+          "label": "قرب وتفاصيل",
+          "src": "assets/img/fridge-teal-detail-bottom.webp"
+        }
+      ],
+      "name": "طقم ثلاجة رمضان — الأخضر والذهبي",
+      "niche": "تيل وذهبي",
+      "pieces": 13,
+      "printed": {
+        "available": true,
+        "format": "يُحدَّد حسب الموديل عند التحضير",
+        "material": "يُؤكَّد عند التحضير",
+        "prepDays": null,
+        "price": null,
+        "size": "يُؤكَّد المقاس عند تحضير المنتج",
+        "stock": null
+      },
+      "slug": "fridge-teal-set",
+      "use": "قائمة القضيان على الثلاجة، حولها فانوس وهلال وبرّاد أتاي وأطباق شوربة وبوراك"
+    },
+    {
+      "active": true,
+      "badge": "",
+      "category": "fridge",
+      "contents": [
+        "بطاقة قائمة التسوق مركزية",
+        "دلّة قهوة عربية",
+        "فانوس متدلٍّ بشريطين بنيين",
+        "هلال ذهبي بنجوم",
+        "صحن تمر بروح دقلة نور",
+        "فناجين قهوة",
+        "سبحة خشبية",
+        "فانوس جانبي",
+        "أطباق تمر وحلويات",
+        "صرّة ولوحة هلال سفلية"
+      ],
+      "description": "موديل دافئ لعاشقات البني والذهبي: قائمة قضيان في الوسط، دلّة قهوة، تمر بروح دقلة نور، حلويات وفوانيس، لثلاجة منظمة ودار تستقبل الضياف ببهجة رمضان.",
+      "digital": {
+        "available": true,
+        "format": "PDF",
+        "pages": null,
+        "paper": "ورق ملصقات أو كرتون حسب القطعة",
+        "price": null,
+        "size": "يُؤكَّد المقاس عند تحضير المنتج"
+      },
+      "featured": true,
+      "id": "fridge-dates-coffee-set",
+      "images": [
+        {
+          "alt": "طقم قائمة التسوق البني والذهبي على باب ثلاجة",
+          "label": "الاستعمال على الثلاجة",
+          "src": "assets/img/fridge-dates-main.webp"
+        },
+        {
+          "alt": "دلّة وفانوس وهلال ذهبي وصحن تمر في أعلى الطقم",
+          "label": "الطقم كاملًا",
+          "src": "assets/img/fridge-dates-detail-top.webp"
+        },
+        {
+          "alt": "بطاقة قائمة التسوق بإطار بني وذهبي",
+          "label": "المحتويات",
+          "src": "assets/img/fridge-dates-detail-centre.webp"
+        },
+        {
+          "alt": "صرّة ولوحة هلال وأطباق تمر في أسفل الطقم",
+          "label": "قرب وتفاصيل",
+          "src": "assets/img/fridge-dates-detail-bottom.webp"
+        }
+      ],
+      "name": "طقم ثلاجة رمضان — دقلة نور والقهوة",
+      "niche": "تمر وقهوة",
+      "pieces": 13,
+      "printed": {
+        "available": true,
+        "format": "يُحدَّد حسب الموديل عند التحضير",
+        "material": "يُؤكَّد عند التحضير",
+        "prepDays": null,
+        "price": null,
+        "size": "يُؤكَّد المقاس عند تحضير المنتج",
+        "stock": null
+      },
+      "slug": "fridge-dates-coffee-set",
+      "use": "قائمة القضيان بالبني والذهبي مع دلّة وصينية نحاسية وصحن تمر وفانوس"
+    },
+    {
+      "active": true,
+      "badge": "",
+      "category": "fridge",
+      "contents": [
+        "بطاقة قائمة رمضان مركزية",
+        "فانوس متدلٍّ بشريطين ورديين",
+        "هلال وردي مزهر",
+        "أطباق قلب اللوز وزلابية وحلويات",
+        "علبة حلويات",
+        "طبق قلوب",
+        "فانوس جانبي",
+        "كؤوس أتاي بالنعناع",
+        "صرّة وردية ولوحة هلال سفلية"
+      ],
+      "description": "موديل وردي رقيق لكوزينة تحب الوردي: قائمة بإطار مزهر، قلب اللوز وزلابية وحلويات وكؤوس أتاي وهلال حولها، باش تكون الثلاجة حلوة كيما مائدة السهرة.",
+      "digital": {
+        "available": true,
+        "format": "PDF",
+        "pages": null,
+        "paper": "ورق ملصقات أو كرتون حسب القطعة",
+        "price": null,
+        "size": "يُؤكَّد المقاس عند تحضير المنتج"
+      },
+      "featured": false,
+      "id": "fridge-pink-sweets-set",
+      "images": [
+        {
+          "alt": "طقم قائمة رمضان الوردي على باب ثلاجة",
+          "label": "الاستعمال على الثلاجة",
+          "src": "assets/img/fridge-pink-main.webp"
+        },
+        {
+          "alt": "حلويات وفانوس وهلال وردي في أعلى الطقم",
+          "label": "الطقم كاملًا",
+          "src": "assets/img/fridge-pink-detail-top.webp"
+        },
+        {
+          "alt": "بطاقة قائمة رمضان بإطار وردي زهري",
+          "label": "المحتويات",
+          "src": "assets/img/fridge-pink-detail-centre.webp"
+        },
+        {
+          "alt": "صرّة وردية ولوحة هلال وحلويات في أسفل الطقم",
+          "label": "قرب وتفاصيل",
+          "src": "assets/img/fridge-pink-detail-bottom.webp"
+        }
+      ],
+      "name": "طقم ثلاجة رمضان — حلويات وردية",
+      "niche": "حلويات وردية",
+      "pieces": 13,
+      "printed": {
+        "available": true,
+        "format": "يُحدَّد حسب الموديل عند التحضير",
+        "material": "يُؤكَّد عند التحضير",
+        "prepDays": null,
+        "price": null,
+        "size": "يُؤكَّد المقاس عند تحضير المنتج",
+        "stock": null
+      },
+      "slug": "fridge-pink-sweets-set",
+      "use": "قائمة القضيان وردية ناعمة مع حلويات وفوانيس وورود"
+    },
+    {
+      "active": true,
+      "badge": "جديد",
+      "category": "spice",
+      "contents": [
+        "تمر",
+        "سميد",
+        "فرينة",
+        "سكر",
+        "ملح",
+        "قهوة",
+        "شاي",
+        "رأس الحانوت",
+        "كركم",
+        "قرفة",
+        "ملصق رمضان كريم"
+      ],
+      "description": "ملصقات برطمانات وعلب بأسماء عربية كبيرة وإطار أخضر وذهبي بلمسة زليج، باش تلقاي رأس الحانوت وكل مكوّن في بلاصتو بلا ما تفتحي العلب كامل.",
+      "digital": {
+        "available": true,
+        "format": "PDF",
+        "pages": null,
+        "paper": "ورق ملصقات مقاوم للماء يُنصح به للبرطمانات",
+        "price": null,
+        "size": "يُؤكَّد المقاس عند تحضير المنتج"
+      },
+      "featured": true,
+      "id": "spice-labels-green",
+      "images": [
+        {
+          "alt": "ورقة ملصقات العلب والتوابل الخضراء والذهبية كاملة",
+          "label": "الطقم كاملًا",
+          "src": "assets/img/spice-green-main.webp"
+        },
+        {
+          "alt": "ملصقات تمر وسميد وفرينة وسكر",
+          "label": "المحتويات",
+          "src": "assets/img/spice-green-detail-top.webp"
+        },
+        {
+          "alt": "ملصقات ملح وقهوة وشاي ورأس الحانوت عن قرب",
+          "label": "قرب وتفاصيل",
+          "src": "assets/img/spice-green-detail-centre.webp"
+        },
+        {
+          "alt": "ملصقا كركم وقرفة في أسفل الورقة",
+          "label": "تفاصيل سفلية",
+          "src": "assets/img/spice-green-detail-bottom.webp"
+        }
+      ],
+      "name": "ملصقات العلب والتوابل — الأخضر والذهبي",
+      "niche": "توابل وبرطمانات",
+      "pieces": 11,
+      "printed": {
+        "available": true,
+        "format": "يُحدَّد حسب الموديل عند التحضير",
+        "material": "يُؤكَّد عند التحضير",
+        "prepDays": null,
+        "price": null,
+        "size": "يُؤكَّد المقاس عند تحضير المنتج",
+        "stock": null
+      },
+      "slug": "spice-labels-green",
+      "use": "11 ملصقًا عربيًا: تمر، سميد، فرينة، سكر، ملح، قهوة، شاي، رأس الحانوت، كركم وقرفة"
+    },
+    {
+      "active": true,
+      "badge": "",
+      "category": "spice",
+      "contents": [
+        "تمر",
+        "سميد",
+        "فرينة",
+        "سكر",
+        "ملح",
+        "قهوة",
+        "شاي",
+        "رأس الحانوت",
+        "كركم",
+        "قرفة",
+        "ملصق رمضان كريم"
+      ],
+      "description": "موديل بني تقليدي لملصقات البرطمانات والعلب، يناسب الكوزينات الخشبية والستايل الدافئ، بأسماء عربية تتقرا من بعيد وروح دار جزائرية أصيلة.",
+      "digital": {
+        "available": true,
+        "format": "PDF",
+        "pages": null,
+        "paper": "ورق ملصقات مقاوم للماء يُنصح به للبرطمانات",
+        "price": null,
+        "size": "يُؤكَّد المقاس عند تحضير المنتج"
+      },
+      "featured": false,
+      "id": "spice-labels-brown",
+      "images": [
+        {
+          "alt": "ورقة ملصقات العلب والتوابل البنية التقليدية كاملة",
+          "label": "الطقم كاملًا",
+          "src": "assets/img/spice-brown-main.webp"
+        },
+        {
+          "alt": "الملصقات العلوية من الموديل البني",
+          "label": "المحتويات",
+          "src": "assets/img/spice-brown-detail-top.webp"
+        },
+        {
+          "alt": "ملصقات الموديل البني عن قرب",
+          "label": "قرب وتفاصيل",
+          "src": "assets/img/spice-brown-detail-centre.webp"
+        },
+        {
+          "alt": "الملصقات السفلية من الموديل البني",
+          "label": "تفاصيل سفلية",
+          "src": "assets/img/spice-brown-detail-bottom.webp"
+        }
+      ],
+      "name": "ملصقات العلب والتوابل — البني التقليدي",
+      "niche": "توابل وبرطمانات",
+      "pieces": 11,
+      "printed": {
+        "available": true,
+        "format": "يُحدَّد حسب الموديل عند التحضير",
+        "material": "يُؤكَّد عند التحضير",
+        "prepDays": null,
+        "price": null,
+        "size": "يُؤكَّد المقاس عند تحضير المنتج",
+        "stock": null
+      },
+      "slug": "spice-labels-brown",
+      "use": "نفس الأسماء العربية العشرة بروح بنية تقليدية وصينية نحاسية"
+    },
+    {
+      "active": true,
+      "badge": "",
+      "category": "spice",
+      "contents": [
+        "تمر",
+        "سميد",
+        "فرينة",
+        "سكر",
+        "ملح",
+        "قهوة",
+        "شاي",
+        "رأس الحانوت",
+        "كركم",
+        "قرفة",
+        "ملصق رمضان كريم"
+      ],
+      "description": "موديل وردي ناعم لملصقات العلب والتوابل، يكمل طقم الثلاجة الوردي ويعطي رف المؤونة لمسة مرتبة وحلوة كيما سهرات رمضان.",
+      "digital": {
+        "available": true,
+        "format": "PDF",
+        "pages": null,
+        "paper": "ورق ملصقات مقاوم للماء يُنصح به للبرطمانات",
+        "price": null,
+        "size": "يُؤكَّد المقاس عند تحضير المنتج"
+      },
+      "featured": false,
+      "id": "spice-labels-pink",
+      "images": [
+        {
+          "alt": "ورقة ملصقات العلب والتوابل الوردية كاملة",
+          "label": "الطقم كاملًا",
+          "src": "assets/img/spice-pink-main.webp"
+        },
+        {
+          "alt": "الملصقات العلوية من الموديل الوردي",
+          "label": "المحتويات",
+          "src": "assets/img/spice-pink-detail-top.webp"
+        },
+        {
+          "alt": "ملصقات الموديل الوردي عن قرب",
+          "label": "قرب وتفاصيل",
+          "src": "assets/img/spice-pink-detail-centre.webp"
+        },
+        {
+          "alt": "الملصقات السفلية من الموديل الوردي",
+          "label": "تفاصيل سفلية",
+          "src": "assets/img/spice-pink-detail-bottom.webp"
+        }
+      ],
+      "name": "ملصقات العلب والتوابل — الوردي الناعم",
+      "niche": "توابل وبرطمانات",
+      "pieces": 11,
+      "printed": {
+        "available": true,
+        "format": "يُحدَّد حسب الموديل عند التحضير",
+        "material": "يُؤكَّد عند التحضير",
+        "prepDays": null,
+        "price": null,
+        "size": "يُؤكَّد المقاس عند تحضير المنتج",
+        "stock": null
+      },
+      "slug": "spice-labels-pink",
+      "use": "ملصقات برطمانات وردية ناعمة بأسماء عربية واضحة"
+    }
+  ]
+}
