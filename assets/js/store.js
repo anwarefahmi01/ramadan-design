@@ -110,7 +110,7 @@
         '<span class="badge outline">' + esc(categoryName(p.category)) + '</span></div>' +
         '<div class="price-line"><span class="price">' + priceText(p.digital.price == null && p.printed.price == null ? null : Math.min.apply(null, [p.digital.price, p.printed.price].filter(function (x) { return x != null; }))) +
         '<small>رقمي: ' + priceText(p.digital.price) + ' · مطبوع: ' + priceText(p.printed.price) + '</small></span>' +
-        '<button type="button" class="btn small" data-open="' + esc(p.id) + '">عرض التفاصيل</button></div></div></article>';
+        '<a class="btn small" href="product/' + esc(p.slug || p.id) + '/">صفحة المنتج الكاملة</a></div></div></article>';
     }).join("");
     $$("#productGrid [data-open]").forEach(function (b) {
       b.addEventListener("click", function () { openProduct(b.dataset.open); });
