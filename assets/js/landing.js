@@ -166,7 +166,7 @@ document.querySelectorAll('.lp-spot').forEach(function(b){b.addEventListener('cl
   var n=items.length; if(!n) return;
   var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var step=2*Math.PI/n, angle=0, vel=reduced?0:step/2.6, target=null;
-  var dragging=false,lastX=0,hover=false,last=performance.now(),front=-1;
+  var dragging=false,lastX=0,hover=false,last=performance.now(),front=-1,holdUntil=0;
   function layout(){
     var W=wheel.clientWidth,H=wheel.clientHeight;
     var rx=Math.min(W*0.40,330), ry=Math.min(H*0.30,165);
@@ -183,6 +183,7 @@ document.querySelectorAll('.lp-spot').forEach(function(b){b.addEventListener('cl
       if(d<best){best=d;bi=i;}
     });
     if(bi!==front){front=bi; if(label) label.textContent=items[bi].dataset.label;}
+    wheel.dataset.angle=angle.toFixed(4); wheel.dataset.front=items[bi].dataset.label;
   }
   function tick(now){
     var dt=Math.min(.05,(now-last)/1000||.016); last=now;
@@ -190,21 +191,27 @@ document.querySelectorAll('.lp-spot').forEach(function(b){b.addEventListener('cl
       var diff=Math.atan2(Math.sin(target-angle),Math.cos(target-angle));
       angle+=diff*Math.min(1,dt*7);
       if(Math.abs(diff)<0.002){angle=target;target=null;}
-    }else if(!dragging&&!hover&&!reduced){
+    }else if(!dragging&&!hover&&!reduced&&now>holdUntil){
       angle+=vel*dt;
     }
     layout();
     requestAnimationFrame(tick);
   }
-  function go(dir){ target=Math.round(angle/step)*step+dir*step; }
+  /* بعد أي ضغط تثبت العجلة ثوانيَ فلا يلغي الدوران التلقائي أو السكرول أثر الضغط */
+  function hold(){ holdUntil=performance.now()+4000; }
+  function go(dir){ target=Math.round(angle/step)*step+dir*step; hold(); }
   wheel.querySelector(".wheel-next").addEventListener("click",function(){go(-1);});
   wheel.querySelector(".wheel-prev").addEventListener("click",function(){go(1);});
   items.forEach(function(el,i){ el.addEventListener("click",function(){
     if(Math.abs(moved)>6) return;
-    target=angle-Math.atan2(Math.sin(angle+i*step),Math.cos(angle+i*step));
+    target=angle-Math.atan2(Math.sin(angle+i*step),Math.cos(angle+i*step)); hold();
   });});
   var moved=0;
-  wheel.addEventListener("pointerdown",function(e){dragging=true;moved=0;lastX=e.clientX;target=null;
+  /* السحب من فراغ العجلة فقط: التقاط المؤشر على العجلة كان يسرق نقرة الأسهم
+     والقطع (click يصل للعجلة لا للزر) فبدت الأزرار ميتة. */
+  wheel.addEventListener("pointerdown",function(e){
+    if(e.target.closest("button")) return;
+    dragging=true;moved=0;lastX=e.clientX;target=null;hold();
     try{wheel.setPointerCapture(e.pointerId);}catch(err){}});
   wheel.addEventListener("pointermove",function(e){ if(!dragging) return;
     var dx=e.clientX-lastX; lastX=e.clientX; moved+=dx;
@@ -229,13 +236,19 @@ function scrollCam(video, progressFn, chapters){
   video.removeAttribute("autoplay"); video.removeAttribute("loop");
   try{ video.pause(); }catch(e){}
   var A=0.55, TAU=0.20, lastSeek=0, duration=0, target=0, current=0, raf=null, last=0, ready=false;
+  /* نطاق زمني اختياري: منتجات أول إطاراتها فارغة تبدأ من إطار المنتج مجمّعًا */
+  var t0=parseFloat(video.dataset.bgStart)||0, t1=parseFloat(video.dataset.bgEnd)||0;
   function curve(p){
     p=Math.min(1,Math.max(0,p));
     return p - A*Math.sin(2*Math.PI*chapters*p)/(2*Math.PI*chapters);
   }
+  function timeAt(p){
+    var end=t1>0?Math.min(t1,duration-0.05):Math.max(0,duration-0.05);
+    return t0+curve(p)*Math.max(0,end-t0);
+  }
   function update(){
     if(!duration) return;
-    target=curve(progressFn())*Math.max(0,duration-0.05);
+    target=timeAt(progressFn());
     if(!raf){ last=performance.now(); raf=requestAnimationFrame(tick); }
   }
   function tick(now){
@@ -249,7 +262,8 @@ function scrollCam(video, progressFn, chapters){
     if(Math.abs(target-current)>0.004 || video.seeking){ raf=requestAnimationFrame(tick); }
     else raf=null;
   }
-  function onMeta(){ duration=video.duration||0; ready=true; current=target=curve(progressFn())*Math.max(0,duration-0.05); update(); }
+  function onMeta(){ duration=video.duration||0; ready=true; current=target=timeAt(progressFn());
+    try{ video.currentTime=current; }catch(e){} update(); }
   if(video.readyState>=1&&video.duration) onMeta(); else video.addEventListener("loadedmetadata",onMeta);
   video.addEventListener("canplay",function(){ ready=true; update(); });
   window.addEventListener("scroll",update,{passive:true});
@@ -267,7 +281,10 @@ function scrollCam(video, progressFn, chapters){
      فلا يبقى الفيديو فارغًا/شفافًا فوق الملصق. السكرول يقوده بعدها. */
   var primed=false;
   function prime(){ if(primed) return; primed=true;
-    var pr=video.play(); if(pr&&pr.then) pr.then(function(){ video.pause(); }).catch(function(){}); }
+    var t0=parseFloat(video.dataset.bgStart)||0;
+    if(t0>0){ try{ video.currentTime=t0; }catch(e){} }
+    var pr=video.play(); if(pr&&pr.then) pr.then(function(){ video.pause();
+      if(t0>0&&video.currentTime<t0){ try{ video.currentTime=t0; }catch(e){} } }).catch(function(){}); }
   if(video.readyState>=2) prime(); else video.addEventListener("loadeddata",prime,{once:true});
   var total=0; function measure(){ total=document.documentElement.scrollHeight-window.innerHeight; }
   measure(); window.addEventListener("resize",measure);
