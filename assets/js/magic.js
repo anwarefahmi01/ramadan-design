@@ -88,3 +88,35 @@
     }).catch(function () {});
   };
 })();
+
+/* ===== مشهد سينمائي: الفيديو نفسه خلفية تقاد بالتمرير ===== */
+(function(){
+  var hero=document.querySelector(".hero.cine"), video=document.getElementById("cineVideo");
+  if(!hero||!video) return;
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){ video.removeAttribute("src"); return; }
+  var duration=0, target=0, current=0, raf=null, ready=false;
+  function ease(p){ /* إقامة 65% وحركة 35%: منحنى رتيب */
+    var chapters=3, seg=Math.min(chapters-1,Math.floor(p*chapters)), local=p*chapters-seg;
+    var move=local<0.65?0:(local-0.65)/0.35;
+    move=move*move*(3-2*move);
+    return (seg+move)/chapters;
+  }
+  function progress(){
+    var r=hero.getBoundingClientRect(), total=hero.offsetHeight-window.innerHeight;
+    return total>0?Math.min(1,Math.max(0,-r.top/total)):0;
+  }
+  function tick(){
+    current+=(target-current)*0.12; /* تخميد */
+    if(ready&&Math.abs(video.currentTime-current)>0.015){ try{video.currentTime=current;}catch(e){} }
+    if(Math.abs(target-current)>0.01){ raf=requestAnimationFrame(tick); } else { raf=null; }
+  }
+  function update(){ if(!duration) return; target=ease(progress())*Math.max(0,duration-0.05); if(!raf) raf=requestAnimationFrame(tick); }
+  video.addEventListener("loadedmetadata",function(){ duration=video.duration||0; ready=true; update(); });
+  video.addEventListener("canplay",function(){ ready=true; update(); });
+  window.addEventListener("scroll",update,{passive:true});
+  window.addEventListener("resize",update);
+  /* تحميل كسول: يبدأ التحميل عند اقتراب الواجهة */
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ video.preload="auto"; video.load(); } }); },{rootMargin:"200px"}).observe(hero);
+  } else { video.preload="auto"; }
+})();
