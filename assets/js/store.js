@@ -151,7 +151,9 @@
     var both = p.digital.available && p.printed.available;
     $("#productDetail").innerHTML =
       '<div class="product-detail"><div>' +
-        '<div class="gallery-main"><img src="' + esc(main.src) + '" alt="' + esc(main.alt || p.name) + '"></div>' +
+        '<div class="splide gallery-slider" id="gallerySlider" dir="rtl" aria-label="صور المنتج"><div class="splide__track"><ul class="splide__list">' +
+          imgs.map(function (im) { return '<li class="splide__slide"><a class="gallery-zoom" href="' + esc(im.src) + '" data-pswp-width="900" data-pswp-height="1200" aria-label="تكبير الصورة"><img src="' + esc(im.src) + '" alt="' + esc(im.alt || p.name) + '"></a></li>'; }).join("") +
+        '</ul></div></div>' +
         '<div class="thumbs" role="group" aria-label="صور المنتج">' + imgs.map(function (im, i) {
           return '<button type="button" class="thumb" data-thumb="' + i + '" aria-pressed="' + (i === state.gallery) + '" aria-label="' + esc(im.label) + '">' +
             '<img src="' + esc(im.src) + '" alt="" loading="lazy"><span>' + esc(im.label) + '</span></button>';
@@ -189,6 +191,7 @@
     $$("#productDetail [data-variant]").forEach(function (b) {
       b.addEventListener("click", function () { state.variant = b.dataset.variant; renderProductDetail(); });
     });
+    if (window.MagicGallery) window.MagicGallery(state.gallery);
     $("#addToCartBtn").addEventListener("click", function () {
       var qty = Math.max(1, Math.min(99, Number($("#qtyInput").value) || 1));
       addToCart(p.id, state.variant, qty);
@@ -201,7 +204,7 @@
   function addToCart(id, variant, qty) {
     var found = state.cart.filter(function (i) { return i.id === id && i.variant === variant; })[0];
     if (found) found.qty += qty; else state.cart.push({ id: id, variant: variant, qty: qty });
-    saveCart(); toast("تزادت للسلة");
+    saveCart(); toast("تزادت للسلة"); if (window.MagicCelebrate) window.MagicCelebrate();
   }
   function cartLines() {
     return state.cart.map(function (i) {
