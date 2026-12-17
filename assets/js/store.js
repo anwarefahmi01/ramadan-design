@@ -2,7 +2,25 @@
   "use strict";
   var cfg = window.StoreData.getConfig();
   var state = { categories: [], products: [], category: "all", format: "all", query: "", sort: "featured",
-                cart: window.StoreData.getCart(), current: null, variant: "digital", gallery: 0 };
+                cart: window.StoreData.getCart(), current: null, variant: "digital", gallery: 0, color: null };
+  /* قاعدة فهمي: منتج واحد صفحة واحدة وألوان داخلها (product.colors) */
+  function colorsOf(p) {
+    if (p.colors && p.colors.length) return p.colors;
+    return [{ id: "default", name: "", fullName: p.name, legacySlug: p.slug, swatch: "#C9973F",
+              description: p.description, contents: p.contents, images: p.images }];
+  }
+  function colorOf(p, colorId) {
+    var cs = colorsOf(p);
+    return cs.filter(function (c) { return c.id === colorId; })[0] || cs[0];
+  }
+  function resolveLegacy(id) { /* معرف لون قديم في سلة/رابط -> منتج + لون */
+    for (var i = 0; i < state.products.length; i++) {
+      var cs = colorsOf(state.products[i]);
+      for (var j = 0; j < cs.length; j++)
+        if (cs[j].legacySlug === id) return { product: state.products[i], color: cs[j] };
+    }
+    return null;
+  }
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -28,8 +46,8 @@
   /* ---------- hero حسب الإعدادات ---------- */
   function applyHero() {
     var modes = {
-      fridge: ["assets/img/fridge-teal-main.webp", "طقم ثلاجة رمضان — الأخضر والذهبي", "13 قطعة: قائمة تسوق في الوسط وعناصر زينة حولها"],
-      spice: ["assets/img/spice-green-main.webp", "ملصقات العلب والتوابل — الأخضر والذهبي", "11 ملصقًا عربيًا للعلب والتوابل"],
+      fridge: ["assets/img/fridge-teal-main.webp", "طقم ثلاجة رمضان · 3 ألوان", "13 قطعة: قائمة تسوق في الوسط وعناصر زينة حولها"],
+      spice: ["assets/img/spice-green-main.webp", "ملصقات العلب والتوابل · 3 ألوان", "11 ملصقًا عربيًا للعلب والتوابل"],
       niches: ["assets/img/fridge-dates-main.webp", "مجموعات رمضانية للمنزل والمطبخ", "تمر وقهوة، حلويات، توابل وعلب"]
     };
     var m = modes[cfg.heroMode] || modes.fridge;
@@ -71,7 +89,8 @@
       if (state.format === "printed" && !p.printed.available) return false;
       if (state.format === "both" && !(p.digital.available && p.printed.available)) return false;
       if (q) {
-        var hay = normalize([p.name, p.niche, p.use, categoryName(p.category), (p.contents || []).join(" ")].join(" "));
+        var hay = normalize([p.name, p.niche, p.use, categoryName(p.category), (p.contents || []).join(" "),
+          colorsOf(p).map(function (c) { return c.name + " " + (c.fullName || ""); }).join(" ")].join(" "));
         if (hay.indexOf(q) === -1) return false;
       }
       return true;
@@ -100,14 +119,21 @@
       return;
     }
     grid.innerHTML = list.map(function (p) {
-      var img = p.images && p.images[0] ? p.images[0] : { src: "", alt: p.name };
+      var cs = colorsOf(p), img = cs[0].images[0];
+      var chips = cs.map(function (c) {
+        return '<a class="color-chip" href="product/' + esc(p.slug || p.id) + '/?color=' + esc(c.id) + '"' +
+          ' aria-label="' + esc(p.name) + ' — اللون ' + esc(c.name) + '">' +
+          '<span class="color-swatch" style="--sw:' + esc(c.swatch || "#C9973F") + '" aria-hidden="true"></span>' +
+          esc(c.name) + '</a>';
+      }).join("");
       return '<article class="product-card">' +
         '<div class="product-media"><img src="' + esc(img.src) + '" alt="' + esc(img.alt || p.name) + '" loading="lazy">' +
         '<div class="badges">' + formatBadges(p) + '</div></div>' +
         '<div class="product-body"><h3>' + esc(p.name) + '</h3><p class="use">' + esc(p.use) + '</p>' +
         '<div class="specs"><span class="badge">' + esc(p.pieces) + ' قطعة</span>' +
-        '<span class="badge outline">' + esc(p.niche) + '</span>' +
+        '<span class="badge outline">' + cs.length + ' ألوان</span>' +
         '<span class="badge outline">' + esc(categoryName(p.category)) + '</span></div>' +
+        '<div class="color-chips" role="group" aria-label="ألوان ' + esc(p.name) + '">' + chips + '</div>' +
         '<div class="price-line"><span class="price">' + priceText(p.digital.price == null && p.printed.price == null ? null : Math.min.apply(null, [p.digital.price, p.printed.price].filter(function (x) { return x != null; }))) +
         '<small>رقمي: ' + priceText(p.digital.price) + ' · مطبوع: ' + priceText(p.printed.price) + '</small></span>' +
         '<a class="btn small" href="product/' + esc(p.slug || p.id) + '/">صفحة المنتج الكاملة</a></div></div></article>';
@@ -129,15 +155,18 @@
       (p.printed.prepDays ? '<br>مدة التحضير: ' + esc(p.printed.prepDays) + ' يوم تقريبًا.' : '') +
       '<br>التوصيل: ' + esc(cfg.delivery.note) + '.</div>';
   }
-  function openProduct(id) {
-    var p = productById(id); if (!p) return;
-    state.current = p; state.gallery = 0;
+  function openProduct(id, colorId) {
+    var p = productById(id);
+    if (!p) { var leg = resolveLegacy(id); if (leg) { p = leg.product; colorId = leg.color.id; } }
+    if (!p) return;
+    state.current = p; state.gallery = 0; state.color = colorOf(p, colorId).id;
     state.variant = p.digital.available ? "digital" : "printed";
     renderProductDetail();
     var d = $("#productDialog");
     if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", "");
     document.body.classList.add("no-scroll");
-    history.replaceState(null, "", "#product=" + encodeURIComponent(p.slug || p.id));
+    history.replaceState(null, "", "#product=" + encodeURIComponent(p.slug || p.id) +
+      "&color=" + encodeURIComponent(state.color));
   }
   function closeProduct() {
     var d = $("#productDialog"); if (d.open) d.close();
@@ -146,7 +175,8 @@
   }
   function renderProductDetail() {
     var p = state.current, v = state.variant;
-    var imgs = p.images || [];
+    var col = colorOf(p, state.color); state.color = col.id;
+    var imgs = col.images || [];
     var main = imgs[state.gallery] || { src: "", alt: p.name, label: "" };
     var both = p.digital.available && p.printed.available;
     $("#productDetail").innerHTML =
@@ -163,8 +193,17 @@
         '<p class="hint" style="color:var(--muted);font-size:.9rem">صور معاينة من التصاميم الأصلية. قد تُضاف صور استعمال حقيقي على الثلاجة أو العلب عند تحضير المنتج.</p>' +
       '</div><div>' +
         '<span class="eyebrow">' + esc(categoryName(p.category)) + ' · ' + esc(p.niche) + '</span>' +
-        '<h2 id="productDialogTitle">' + esc(p.name) + '</h2><p class="lead" style="font-size:1rem">' + esc(p.description) + '</p>' +
-        '<div class="specs"><span class="badge">' + esc(p.pieces) + ' قطعة</span>' + formatBadges(p) + '</div>' +
+        '<h2 id="productDialogTitle">' + esc(col.fullName || p.name) + '</h2><p class="lead" style="font-size:1rem">' + esc(col.description || p.description) + '</p>' +
+        '<div class="specs"><span class="badge">' + esc(p.pieces) + ' قطعة</span>' +
+        '<span class="badge outline">' + colorsOf(p).length + ' ألوان</span>' + formatBadges(p) + '</div>' +
+        '<div class="color-switch" role="group" aria-label="اختيار اللون">' +
+          colorsOf(p).map(function (c) {
+            return '<button type="button" class="color-btn" data-color="' + esc(c.id) + '"' +
+              ' aria-pressed="' + (c.id === col.id) + '" aria-label="اللون: ' + esc(c.name) + '">' +
+              '<span class="color-swatch" style="--sw:' + esc(c.swatch || "#C9973F") + '" aria-hidden="true"></span>' +
+              '<span>' + esc(c.name) + '</span></button>';
+          }).join("") + '</div>' +
+        '<p class="hint"><a href="product/' + esc(p.slug || p.id) + '/?color=' + esc(col.id) + '">صفحة المنتج الكاملة بهذا اللون</a></p>' +
         (both ?
           '<div class="variant-toggle" role="group" aria-label="اختيار الصيغة">' +
             '<button type="button" class="variant-btn" data-variant="digital" aria-pressed="' + (v === "digital") + '"><b>رقمي PDF</b><span>طباعة وقص في المنزل · ' + priceText(p.digital.price) + '</span></button>' +
@@ -172,7 +211,7 @@
           : '<p style="margin:1rem 0"><span class="badge gold">' + (v === "digital" ? "رقمي PDF فقط" : "مطبوع جاهز فقط") + '</span></p>') +
         '<div id="variantNote">' + variantNote(p, v) + '</div>' +
         '<h3 style="margin-top:1.2rem">محتويات المنتج</h3><ul class="contents">' +
-          (p.contents || []).map(function (c) { return '<li>' + esc(c) + '</li>'; }).join("") + '</ul>' +
+          (col.contents || p.contents || []).map(function (c) { return '<li>' + esc(c) + '</li>'; }).join("") + '</ul>' +
         '<div class="sticky-buy"><span class="price">' + priceText(v === "digital" ? p.digital.price : p.printed.price) +
           '<small>' + (v === "digital" ? "بلا توصيل" : esc(cfg.delivery.note)) + '</small></span>' +
           '<label class="sr-only" for="qtyInput">الكمية</label>' +
@@ -191,26 +230,37 @@
     $$("#productDetail [data-variant]").forEach(function (b) {
       b.addEventListener("click", function () { state.variant = b.dataset.variant; renderProductDetail(); });
     });
+    $$("#productDetail [data-color]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.color = b.dataset.color; state.gallery = 0; renderProductDetail();
+        history.replaceState(null, "", "#product=" + encodeURIComponent(p.slug || p.id) +
+          "&color=" + encodeURIComponent(state.color));
+      });
+    });
     if (window.MagicGallery) window.MagicGallery(state.gallery);
     $("#addToCartBtn").addEventListener("click", function () {
       var qty = Math.max(1, Math.min(99, Number($("#qtyInput").value) || 1));
-      addToCart(p.id, state.variant, qty);
+      addToCart(p.id, state.variant, qty, state.color);
       closeProduct(); openCart();
     });
   }
 
   /* ---------- السلة ---------- */
   function saveCart() { window.StoreData.saveCart(state.cart); renderCartCount(); }
-  function addToCart(id, variant, qty) {
-    var found = state.cart.filter(function (i) { return i.id === id && i.variant === variant; })[0];
-    if (found) found.qty += qty; else state.cart.push({ id: id, variant: variant, qty: qty });
+  function addToCart(id, variant, qty, color) {
+    color = color || "";
+    var found = state.cart.filter(function (i) {
+      return i.id === id && i.variant === variant && (i.color || "") === color; })[0];
+    if (found) found.qty += qty; else state.cart.push({ id: id, color: color, variant: variant, qty: qty });
     saveCart(); toast("تزادت للسلة"); if (window.MagicCelebrate) window.MagicCelebrate();
   }
   function cartLines() {
     return state.cart.map(function (i) {
-      var p = productById(i.id); if (!p) return null;
+      var p = productById(i.id), col = null;
+      if (!p) { var leg = resolveLegacy(i.id); if (!leg) return null; p = leg.product; col = leg.color; }
+      if (!col) col = colorOf(p, i.color);
       var price = i.variant === "digital" ? p.digital.price : p.printed.price;
-      return { item: i, product: p, price: price, total: price == null ? null : price * i.qty };
+      return { item: i, product: p, color: col, price: price, total: price == null ? null : price * i.qty };
     }).filter(Boolean);
   }
   function cartHasPrinted() { return state.cart.some(function (i) { return i.variant === "printed"; }); }
@@ -236,10 +286,11 @@
       return;
     }
     body.innerHTML = lines.map(function (l, idx) {
-      var p = l.product, img = p.images && p.images[0] ? p.images[0].src : "";
+      var p = l.product, img = l.color.images[0].src;
       return '<div class="cart-item"><img src="' + esc(img) + '" alt="">' +
-        '<div><h3>' + esc(p.name) + '</h3>' +
-        '<div class="meta"><span class="badge ' + (l.item.variant === "digital" ? "gold" : "") + '">' +
+        '<div><h3>' + esc(l.color.fullName || p.name) + '</h3>' +
+        '<div class="meta"><span class="badge outline">اللون: ' + esc(l.color.name) + '</span> ' +
+        '<span class="badge ' + (l.item.variant === "digital" ? "gold" : "") + '">' +
           (l.item.variant === "digital" ? "رقمي PDF" : "مطبوع جاهز") + '</span> ' + priceText(l.price) + '</div>' +
         '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:.5rem;gap:.5rem;flex-wrap:wrap">' +
           '<span class="qty"><button type="button" data-dec="' + idx + '" aria-label="إنقاص الكمية">−</button>' +
@@ -294,7 +345,8 @@
     var out = ["السلام عليكم، أرغب في الطلب من متجر رمضانيات ديزاين", "رقم الطلب: " + id, "الاسم: " + (data.name || "—"),
                "الهاتف: " + (data.phone || "—"), "المنتجات:"];
     lines.forEach(function (l, i) {
-      out.push((i + 1) + ". " + l.product.name + " — " + (l.item.variant === "digital" ? "رقمي PDF" : "مطبوع جاهز") +
+      out.push((i + 1) + ". " + (l.color.fullName || l.product.name) + " — اللون: " + l.color.name +
+        " — " + (l.item.variant === "digital" ? "رقمي PDF" : "مطبوع جاهز") +
         " × " + l.item.qty + " — " + priceText(l.price));
     });
     if (t.hasPrinted) {
@@ -414,12 +466,14 @@
     state.categories = catalog.categories || [];
     state.products = catalog.products || [];
     renderNiches(); renderChips(); renderProducts();
-    var m = location.hash.match(/product=([^&]+)/);
-    if (m) {
-      var slug = decodeURIComponent(m[1]);
-      var p = state.products.filter(function (x) { return x.slug === slug || x.id === slug; })[0];
-      if (p) openProduct(p.id);
+    function openFromHash() {
+      var m = location.hash.match(/product=([^&]+)/);
+      if (!m) return;
+      var cm = location.hash.match(/color=([^&]+)/);
+      openProduct(decodeURIComponent(m[1]), cm ? decodeURIComponent(cm[1]) : null);
     }
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
   }).catch(function (err) {
     $("#productGrid").innerHTML = '<div class="empty-state"><h3>تعذر تحميل المنتجات</h3><p>' + esc(err.message) +
       '</p><button type="button" class="btn gold" onclick="location.reload()">إعادة المحاولة</button></div>';

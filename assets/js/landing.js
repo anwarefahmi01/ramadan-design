@@ -89,14 +89,16 @@
   }
   function summary() {
     return "طلب من متجر رمضانيات ديزاين:\nالمنتج: " + document.body.dataset.productName +
+      "\nاللون: " + (document.body.dataset.colorName || "") +
       "\nالصيغة: " + (variant() === "digital" ? "رقمي PDF" : "مطبوع جاهز") +
       "\nالكمية: " + qty() + "\nالصفحة: " + location.href;
   }
   var note = document.getElementById("orderNote");
   document.getElementById("addToCartBtn").addEventListener("click", function () {
-    var cart = getCart(), id = document.body.dataset.productId, v = variant();
-    var found = cart.filter(function (i) { return i.id === id && i.variant === v; })[0];
-    if (found) found.qty += qty(); else cart.push({ id: id, variant: v, qty: qty() });
+    var cart = getCart(), id = document.body.dataset.productId, v = variant(),
+        color = document.body.dataset.colorId || "";
+    var found = cart.filter(function (i) { return i.id === id && i.variant === v && (i.color || "") === color; })[0];
+    if (found) found.qty += qty(); else cart.push({ id: id, color: color, variant: v, qty: qty() });
     try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {}
     renderCount();
     note.textContent = "أُضيف إلى السلة. أكمل الطلب من سلة المتجر أو أرسل الملخص عبر واتساب أو خاص تيك توك.";
@@ -117,7 +119,7 @@
       wa.href = "https://wa.me/" + cfg.whatsappNumber + "?text=" + encodeURIComponent(summary());
     }
   }
-  refreshWhatsapp();
+  refreshWhatsapp(); window.__rdRefreshWhatsapp = refreshWhatsapp;
   document.querySelectorAll('input[name="variant"], #qtyInput').forEach(function (el) {
     el.addEventListener("change", refreshWhatsapp);
   });
@@ -132,8 +134,9 @@
 })();
 /* تجربة الشكل بروح المرجع: خلفية تتبدل، إضاءة، لون، والمنتج ثابت */
 (function(){var stage=document.querySelector('.lp-stage');if(!stage)return;
-var sets=[].slice.call(stage.querySelectorAll('.lp-stage-set')),fg=stage.querySelector('.lp-stage-fg'),i=0,hues=[0,35,140,260],h=0;
-function nextSet(){if(!sets.length)return;sets[i].classList.remove('active');i=(i+1)%sets.length;sets[i].classList.add('active')}
+var fg=stage.querySelector('.lp-stage-fg'),i=0,hues=[0,35,140,260],h=0;
+function nextSet(){var sets=[].slice.call(stage.querySelectorAll('.lp-stage-set'));if(!sets.length)return;
+ i=Math.min(i,sets.length-1);sets[i].classList.remove('active');i=(i+1)%sets.length;sets[i].classList.add('active')}
 stage.querySelectorAll('[data-stage]').forEach(function(b){b.addEventListener('click',function(){
  var k=b.dataset.stage;
  if(k==='set')nextSet();
@@ -151,9 +154,25 @@ if(!reduced&&'IntersectionObserver' in window){
  els.forEach(function(e){ob.observe(e)});
 }
 var label=document.querySelector('.lp-spot-label');
-document.querySelectorAll('.lp-spot').forEach(function(b){b.addEventListener('click',function(){
- if(label){label.textContent=b.dataset.spot;label.classList.add('show')}
-})});})();
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.lp-spot');
+ if(b&&label){label.textContent=b.dataset.spot;label.classList.add('show')}});})();
+/* تبديل لون المنتج في المسرح التفاعلي: صور الخلفية والواجهة ونقاط التفاصيل */
+window.__rdStageSet=function(color){
+ var stage=document.querySelector('.lp-stage'); if(!stage||!color) return;
+ var base='../../', setsBox=document.getElementById('stageSets'), spotsBox=document.getElementById('stageSpots');
+ if(setsBox){ setsBox.innerHTML='';
+   color.images.slice(1).forEach(function(im,i){var img=document.createElement('img');
+     img.className='lp-stage-set'+(i===0?' active':''); img.src=base+im.src; img.alt='';
+     img.setAttribute('aria-hidden','true'); setsBox.appendChild(img);}); }
+ var fg=document.getElementById('stageFg');
+ if(fg){ fg.src=base+color.images[0].src; fg.alt=color.images[0].alt||color.fullName; fg.style.filter=''; }
+ if(spotsBox){ spotsBox.innerHTML='';
+   color.contents.slice(0,3).forEach(function(c,i){var b=document.createElement('button');
+     b.type='button'; b.className='lp-spot';
+     b.style.insetInlineStart=(18+i*30)+'%'; b.style.top=(22+i*24)+'%';
+     b.setAttribute('aria-label','تفصيل: '+c); b.dataset.spot=c; spotsBox.appendChild(b);}); }
+ var lab=stage.querySelector('.lp-spot-label'); if(lab){lab.textContent='';lab.classList.remove('show');}
+};
 
 
 /* ===== عجلة قطع دائرية دوّارة =====
@@ -202,10 +221,41 @@ document.querySelectorAll('.lp-spot').forEach(function(b){b.addEventListener('cl
   function go(dir){ target=Math.round(angle/step)*step+dir*step; hold(); }
   wheel.querySelector(".wheel-next").addEventListener("click",function(){go(-1);});
   wheel.querySelector(".wheel-prev").addEventListener("click",function(){go(1);});
-  items.forEach(function(el,i){ el.addEventListener("click",function(){
-    if(Math.abs(moved)>6) return;
-    target=angle-Math.atan2(Math.sin(angle+i*step),Math.cos(angle+i*step)); hold();
-  });});
+  function bindItems(){
+    items.forEach(function(el,i){ el.addEventListener("click",function(){
+      if(Math.abs(moved)>6) return;
+      target=angle-Math.atan2(Math.sin(angle+i*step),Math.cos(angle+i*step)); hold();
+    });});
+  }
+  bindItems();
+  /* إعادة بناء العجلة بقطع لون آخر: نفس العجلة، قطع اللون المختار فقط */
+  window.__rdWheelSet=function(pieces){
+    if(!pieces||!pieces.length) return;
+    items.forEach(function(el){el.remove();});
+    var labelEl=wheel.querySelector(".wheel-label");
+    items=pieces.map(function(pc){
+      var b=document.createElement("button"); b.type="button"; b.className="wheel-item";
+      b.dataset.label=pc.label; b.setAttribute("aria-label","قطعة: "+pc.label);
+      var frame=document.createElement("span"); frame.className="piece-frame";
+      if(pc.sprite){
+        var sp=document.createElement("span"); sp.className="piece-sprite";
+        sp.setAttribute("role","img"); sp.setAttribute("aria-label",pc.alt||pc.label);
+        var c=pc.sprite.index%pc.sprite.cols, r=Math.floor(pc.sprite.index/pc.sprite.cols);
+        var x=pc.sprite.cols>1?c/(pc.sprite.cols-1)*100:0;
+        var y=pc.sprite.rows>1?r/(pc.sprite.rows-1)*100:0;
+        sp.style.backgroundImage="url(../../"+pc.sprite.src+")";
+        sp.style.backgroundSize=(pc.sprite.cols*100)+"% "+(pc.sprite.rows*100)+"%";
+        sp.style.backgroundPosition=x+"% "+y+"%";
+        frame.appendChild(sp);
+      }else{
+        var img=document.createElement("img"); img.src="../../"+pc.src; img.alt=pc.alt||pc.label;
+        img.loading="lazy"; frame.appendChild(img);
+      }
+      b.appendChild(frame); wheel.insertBefore(b,labelEl); return b;
+    });
+    n=items.length; step=2*Math.PI/n; angle=0; target=null; front=-1;
+    vel=reduced?0:step/2.6; bindItems(); layout();
+  };
   var moved=0;
   /* السحب من فراغ العجلة فقط: التقاط المؤشر على العجلة كان يسرق نقرة الأسهم
      والقطع (click يصل للعجلة لا للزر) فبدت الأزرار ميتة. */
@@ -236,15 +286,17 @@ function scrollCam(video, progressFn, chapters){
   video.removeAttribute("autoplay"); video.removeAttribute("loop");
   try{ video.pause(); }catch(e){}
   var A=0.55, TAU=0.20, lastSeek=0, duration=0, target=0, current=0, raf=null, last=0, ready=false;
-  /* نطاق زمني اختياري: منتجات أول إطاراتها فارغة تبدأ من إطار المنتج مجمّعًا */
-  var t0=parseFloat(video.dataset.bgStart)||0, t1=parseFloat(video.dataset.bgEnd)||0;
+  /* نطاق زمني اختياري يقرأ كل مرة: تبديل اللون يبدّل الفيديو ونطاقه معًا */
+  function range(){ return {t0:parseFloat(video.dataset.bgStart)||0,
+                            t1:parseFloat(video.dataset.bgEnd)||0}; }
   function curve(p){
     p=Math.min(1,Math.max(0,p));
     return p - A*Math.sin(2*Math.PI*chapters*p)/(2*Math.PI*chapters);
   }
   function timeAt(p){
-    var end=t1>0?Math.min(t1,duration-0.05):Math.max(0,duration-0.05);
-    return t0+curve(p)*Math.max(0,end-t0);
+    var r=range();
+    var end=r.t1>0?Math.min(r.t1,duration-0.05):Math.max(0,duration-0.05);
+    return r.t0+curve(p)*Math.max(0,end-r.t0);
   }
   function update(){
     if(!duration) return;
@@ -264,7 +316,9 @@ function scrollCam(video, progressFn, chapters){
   }
   function onMeta(){ duration=video.duration||0; ready=true; current=target=timeAt(progressFn());
     try{ video.currentTime=current; }catch(e){} update(); }
-  if(video.readyState>=1&&video.duration) onMeta(); else video.addEventListener("loadedmetadata",onMeta);
+  video.addEventListener("loadedmetadata",onMeta); /* يعمل أيضًا بعد تبديل لون/فيديو */
+  if(video.readyState>=1&&video.duration) onMeta();
+  window.__rdScrollCamRefresh=update;
   video.addEventListener("canplay",function(){ ready=true; update(); });
   window.addEventListener("scroll",update,{passive:true});
   window.addEventListener("resize",update);
@@ -292,4 +346,68 @@ function scrollCam(video, progressFn, chapters){
   scrollCam(video,function(){
     return total>0?Math.min(1,Math.max(0,window.scrollY/total)):0;
   },4);
+})();
+
+
+/* ===== مبدّل ألوان المنتج (قاعدة فهمي: صفحة واحدة لكل منتج) =====
+   يغيّر الفيديو والصور والقطع والاسم والمحتويات والسلة، ويحدّث الرابط
+   ?color=... حتى يصل رابط تيك توك على اللون نفسه مختارًا. */
+(function(){
+  var dataEl=document.getElementById("colorData"); if(!dataEl) return;
+  var colors=[]; try{ colors=JSON.parse(dataEl.textContent); }catch(e){}
+  if(!colors.length) return;
+  var base="../../";
+  function byId(id){ return colors.filter(function(c){return c.id===id;})[0]; }
+  function apply(color, updateUrl){
+    if(!color) return;
+    document.body.dataset.colorId=color.id;
+    document.body.dataset.colorName=color.name;
+    document.body.dataset.productName=color.fullName;
+    document.title=color.fullName+" — رمضانيات ديزاين";
+    document.querySelectorAll("[data-color-label]").forEach(function(el){el.textContent=color.name;});
+    document.querySelectorAll("[data-color-fullname]").forEach(function(el){el.textContent=color.fullName;});
+    document.querySelectorAll(".color-btn").forEach(function(b){
+      b.setAttribute("aria-pressed", String(b.dataset.color===color.id)); });
+    var desc=document.getElementById("colorDescription");
+    if(desc) desc.textContent=color.description;
+    var list=document.getElementById("contentsList");
+    if(list){ list.innerHTML=""; color.contents.forEach(function(c){
+      var li=document.createElement("li"); li.textContent=c; list.appendChild(li); }); }
+    var poster=document.getElementById("bgPoster");
+    if(poster) poster.src=base+color.poster;
+    var video=document.querySelector(".lp-hero-video");
+    if(video){
+      video.dataset.bgStart=color.bgStart||0;
+      video.dataset.bgEnd=color.bgEnd||"";
+      video.poster=base+color.poster;
+      var src=document.getElementById("bgVideoSrc");
+      var want=new URL(base+color.video, document.baseURI).href;
+      if(src && src.src!==want){
+        src.src=want; video.load();
+        /* تهيئة إطار اللون الجديد على هاتف حقيقي، ثم يقوده السكرول */
+        var prime=function(){ var t0=parseFloat(color.bgStart)||0;
+          if(t0>0){ try{video.currentTime=t0;}catch(e){} }
+          var pr=video.play(); if(pr&&pr.then) pr.then(function(){video.pause();}).catch(function(){}); };
+        if(video.readyState>=2) prime();
+        else video.addEventListener("loadeddata",prime,{once:true});
+      }
+      if(window.__rdScrollCamRefresh) window.__rdScrollCamRefresh();
+    }
+    if(window.__rdStageSet) window.__rdStageSet(color);
+    if(window.__rdWheelSet) window.__rdWheelSet(color.pieces);
+    var note=document.getElementById("orderNote"); if(note) note.textContent="";
+    if(window.__rdRefreshWhatsapp) window.__rdRefreshWhatsapp();
+    if(updateUrl){
+      var u=new URL(location.href); u.searchParams.set("color",color.id);
+      history.replaceState(null,"",u.pathname+u.search+u.hash);
+    }
+    window.__rdCurrentColor=color.id;
+  }
+  document.querySelectorAll(".color-btn").forEach(function(b){
+    b.addEventListener("click",function(){ apply(byId(b.dataset.color), true); });
+  });
+  var wanted=new URLSearchParams(location.search).get("color");
+  if(wanted && byId(wanted) && wanted!==document.body.dataset.colorId) apply(byId(wanted), false);
+  else window.__rdCurrentColor=document.body.dataset.colorId;
+  window.__rdApplyColor=function(id){ apply(byId(id), true); };
 })();
