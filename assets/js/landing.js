@@ -38,7 +38,9 @@
       import(new URL(base + "vendor/photoswipe-lightbox.esm.js", document.baseURI).href).catch(function () { return null; })
     ]).then(function (res) {
       if (window.Splide) new window.Splide(gallery, {
-        direction: "rtl", type: "slide", perPage: 1, arrows: true, pagination: true,
+        direction: "rtl", type: "loop", perPage: 3, perMove: 1, gap: "1rem", arrows: true, pagination: true,
+        autoplay: !reduced, interval: 2400, speed: 700, pauseOnHover: true, pauseOnFocus: true,
+        breakpoints: { 860: { perPage: 2 } },
         keyboard: "focused",
         i18n: { prev: "الصورة السابقة", next: "الصورة التالية", first: "أول صورة", last: "آخر صورة",
           slideX: "انتقل إلى الصورة %s", pageX: "انتقل إلى الصفحة %s", carousel: "صور المنتج",
@@ -48,7 +50,7 @@
         gallery.querySelectorAll('.splide__slide').forEach(function (li) { li.removeAttribute('role'); });
       var LB = res[1] && res[1].default;
       if (LB) {
-        var lb = new LB({ gallery: "#gallerySlider", children: "a.gallery-zoom",
+        var lb = new LB({ gallery: ".main-shot", children: "a.gallery-zoom",
           pswpModule: function () { return import(new URL(base + "vendor/photoswipe.esm.js", document.baseURI).href); },
           closeTitle: "إغلاق", zoomTitle: "تكبير", arrowPrevTitle: "السابقة", arrowNextTitle: "التالية",
           errorMsg: "تعذر تحميل الصورة" });
