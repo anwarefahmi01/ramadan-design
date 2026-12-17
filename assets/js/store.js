@@ -28,23 +28,23 @@
   /* ---------- hero حسب الإعدادات ---------- */
   function applyHero() {
     var modes = {
-      fridge: ["assets/img/fridge-teal-main.webp", "طقم ثلاجة رمضان — الأخضر والذهبي", "13 قطعة: قائمة القضيان في الوسط، والثلاجة تشعل حولها"],
-      spice: ["assets/img/spice-green-main.webp", "ملصقات العلب والتوابل — الأخضر والذهبي", "11 ملصقًا عربيًا: رأس الحانوت وكل علبة تعرف بلاصتها"],
-      niches: ["assets/img/fridge-dates-main.webp", "نيشات رمضانية لكل كوزينة جزائرية", "دقلة نور وقهوة، حلويات وردية، توابل وبرطمانات"]
+      fridge: ["assets/img/fridge-teal-main.webp", "طقم ثلاجة رمضان — الأخضر والذهبي", "13 قطعة: قائمة تسوق في الوسط وعناصر زينة حولها"],
+      spice: ["assets/img/spice-green-main.webp", "ملصقات العلب والتوابل — الأخضر والذهبي", "11 ملصقًا عربيًا للعلب والتوابل"],
+      niches: ["assets/img/fridge-dates-main.webp", "مجموعات رمضانية للمنزل والمطبخ", "تمر وقهوة، حلويات، توابل وعلب"]
     };
     var m = modes[cfg.heroMode] || modes.fridge;
     $("#heroImg").src = m[0]; $("#heroCardTitle").textContent = m[1]; $("#heroCardText").textContent = m[2];
     if (cfg.whatsappNumber) {
-      $("#footerWhatsapp").innerHTML = 'واتساب: <a href="https://wa.me/' + esc(cfg.whatsappNumber) + '" target="_blank" rel="noopener">راسلينا مباشرة</a>';
+      $("#footerWhatsapp").innerHTML = 'واتساب: <a href="https://wa.me/' + esc(cfg.whatsappNumber) + '" target="_blank" rel="noopener">التواصل عبر واتساب</a>';
     }
   }
 
-  /* ---------- النيشات والمنتجات ---------- */
+  /* ---------- المجموعات والمنتجات ---------- */
   function renderNiches() {
     $("#nicheGrid").innerHTML = state.categories.map(function (c) {
       var n = state.products.filter(function (p) { return p.category === c.id && p.active; }).length;
       return '<button type="button" class="niche-card" data-category="' + esc(c.id) + '">' +
-        '<span class="badge count">' + n + ' موديل</span>' +
+        '<span class="badge count">' + n + ' منتج</span>' +
         '<img src="' + esc(c.image) + '" alt="" loading="lazy">' +
         '<span class="pad" style="display:block"><h3>' + esc(c.name) + '</h3><p>' + esc(c.story) + '</p></span></button>';
     }).join("");
@@ -53,7 +53,7 @@
     });
   }
   function renderChips() {
-    var all = [{ id: "all", name: "الكل يا خياتي" }].concat(state.categories);
+    var all = [{ id: "all", name: "الكل" }].concat(state.categories);
     $("#categoryChips").innerHTML = all.map(function (c) {
       return '<button type="button" class="chip" data-category="' + esc(c.id) + '" aria-pressed="' + (state.category === c.id) + '">' + esc(c.name) + '</button>';
     }).join("");
@@ -91,9 +91,9 @@
   function renderProducts() {
     var list = visibleProducts(), grid = $("#productGrid");
     if (!list.length) {
-      grid.innerHTML = '<div class="empty-state"><h3>ما لقينا حتى موديل بهذا البحث</h3>' +
-        '<p>جرّبي كلمة أخرى يا ختي، ولا شوفي النيشات كاملة.</p>' +
-        '<button type="button" class="btn ghost" id="resetFilters">شوفي كل الموديلات</button></div>';
+      grid.innerHTML = '<div class="empty-state"><h3>ما لقينا حتى منتج بهذا البحث</h3>' +
+        '<p>جرّب كلمة أخرى أو اعرض كل المنتجات.</p>' +
+        '<button type="button" class="btn ghost" id="resetFilters">عرض كل المنتجات</button></div>';
       $("#resetFilters").addEventListener("click", function () {
         state.query = ""; $("#searchInput").value = ""; state.format = "all"; $("#formatFilter").value = "all"; setCategory("all");
       });
@@ -110,7 +110,7 @@
         '<span class="badge outline">' + esc(categoryName(p.category)) + '</span></div>' +
         '<div class="price-line"><span class="price">' + priceText(p.digital.price == null && p.printed.price == null ? null : Math.min.apply(null, [p.digital.price, p.printed.price].filter(function (x) { return x != null; }))) +
         '<small>رقمي: ' + priceText(p.digital.price) + ' · مطبوع: ' + priceText(p.printed.price) + '</small></span>' +
-        '<button type="button" class="btn small" data-open="' + esc(p.id) + '">شوفي التفاصيل</button></div></div></article>';
+        '<button type="button" class="btn small" data-open="' + esc(p.id) + '">عرض التفاصيل</button></div></div></article>';
     }).join("");
     $$("#productGrid [data-open]").forEach(function (b) {
       b.addEventListener("click", function () { openProduct(b.dataset.open); });
@@ -120,11 +120,11 @@
   /* ---------- صفحة المنتج ---------- */
   function variantNote(p, v) {
     if (v === "digital") {
-      return '<div class="variant-note warn"><b>رقمي PDF — ما يوصلكش منتج مطبوع للدار.</b><br>' +
-        'تطبعيه وتقصّيه بنفسك في الدار. المقاس: ' + esc(p.digital.size) + '. الورق المقترح: ' + esc(p.digital.paper) + '.' +
-        '<br>الدفع بـ BaridiMob ولا CCP، والملف يتبعث بعد تأكيد الدفع. بلا توصيل وبلا انتظار شركة الشحن.</div>';
+      return '<div class="variant-note warn"><b>رقمي PDF — لا يصل منتج مطبوع إلى المنزل.</b><br>' +
+        'تتم طباعته وقصه في المنزل. المقاس: ' + esc(p.digital.size) + '. الورق المقترح: ' + esc(p.digital.paper) + '.' +
+        '<br>الدفع عبر BaridiMob أو CCP، ويُرسل الملف بعد تأكيد الدفع. لا توجد رسوم توصيل.</div>';
     }
-    return '<div class="variant-note"><b>مطبوع جاهز — تخلّصي عند الاستلام.</b><br>' +
+    return '<div class="variant-note"><b>مطبوع جاهز — الدفع عند الاستلام.</b><br>' +
       'الصيغة: ' + esc(p.printed.format) + '. المقاس: ' + esc(p.printed.size) + '. الخامة: ' + esc(p.printed.material) + '.' +
       (p.printed.prepDays ? '<br>مدة التحضير: ' + esc(p.printed.prepDays) + ' يوم تقريبًا.' : '') +
       '<br>التوصيل: ' + esc(cfg.delivery.note) + '.</div>';
@@ -157,30 +157,30 @@
             '<img src="' + esc(im.src) + '" alt="" loading="lazy"><span>' + esc(im.label) + '</span></button>';
         }).join("") +
         '<button type="button" class="thumb" data-thumb="compare" aria-pressed="false" aria-label="رقمي مقابل مطبوع">' +
-          '<span style="display:grid;place-items:center;height:74px;font-size:1.5rem;background:var(--sage)">PDF ⇄ مطبوع</span><span>رقمي مقابل مطبوع</span></button></div>' +
-        '<p class="hint" style="color:var(--muted);font-size:.9rem">صور معاينة من تصاميمنا بروح الدار الجزائرية. لقطة الاستعمال الحقيقي على ثلاجة/برطمانات تُضاف عند تحضير المنتج إن لم تكن ظاهرة هنا.</p>' +
+          '<span class="thumb-compare">PDF ⇄ مطبوع</span><span>رقمي مقابل مطبوع</span></button></div>' +
+        '<p class="hint" style="color:var(--muted);font-size:.9rem">صور معاينة من التصاميم الأصلية. قد تُضاف صور استعمال حقيقي على الثلاجة أو العلب عند تحضير المنتج.</p>' +
       '</div><div>' +
         '<span class="eyebrow">' + esc(categoryName(p.category)) + ' · ' + esc(p.niche) + '</span>' +
         '<h2 id="productDialogTitle">' + esc(p.name) + '</h2><p class="lead" style="font-size:1rem">' + esc(p.description) + '</p>' +
         '<div class="specs"><span class="badge">' + esc(p.pieces) + ' قطعة</span>' + formatBadges(p) + '</div>' +
         (both ?
           '<div class="variant-toggle" role="group" aria-label="اختيار الصيغة">' +
-            '<button type="button" class="variant-btn" data-variant="digital" aria-pressed="' + (v === "digital") + '"><b>رقمي PDF</b><span>اطبعي وقصّي في الدار · ' + priceText(p.digital.price) + '</span></button>' +
-            '<button type="button" class="variant-btn" data-variant="printed" aria-pressed="' + (v === "printed") + '"><b>مطبوع جاهز</b><span>يوصلك حتى للدار · ' + priceText(p.printed.price) + '</span></button></div>'
+            '<button type="button" class="variant-btn" data-variant="digital" aria-pressed="' + (v === "digital") + '"><b>رقمي PDF</b><span>طباعة وقص في المنزل · ' + priceText(p.digital.price) + '</span></button>' +
+            '<button type="button" class="variant-btn" data-variant="printed" aria-pressed="' + (v === "printed") + '"><b>مطبوع جاهز</b><span>توصيل إلى العنوان · ' + priceText(p.printed.price) + '</span></button></div>'
           : '<p style="margin:1rem 0"><span class="badge gold">' + (v === "digital" ? "رقمي PDF فقط" : "مطبوع جاهز فقط") + '</span></p>') +
         '<div id="variantNote">' + variantNote(p, v) + '</div>' +
-        '<h3 style="margin-top:1.2rem">واش تستلمي في الطقم؟</h3><ul class="contents">' +
+        '<h3 style="margin-top:1.2rem">محتويات المنتج</h3><ul class="contents">' +
           (p.contents || []).map(function (c) { return '<li>' + esc(c) + '</li>'; }).join("") + '</ul>' +
         '<div class="sticky-buy"><span class="price">' + priceText(v === "digital" ? p.digital.price : p.printed.price) +
           '<small>' + (v === "digital" ? "بلا توصيل" : esc(cfg.delivery.note)) + '</small></span>' +
-          '<label style="position:absolute;left:-9999px" for="qtyInput">الكمية</label>' +
-          '<input id="qtyInput" type="number" min="1" max="99" value="1" style="width:74px;min-height:48px;border:1.5px solid var(--line);border-radius:999px;text-align:center">' +
-          '<button type="button" class="btn gold" id="addToCartBtn">زيدي للسلة</button></div>' +
+          '<label class="sr-only" for="qtyInput">الكمية</label>' +
+          '<input id="qtyInput" class="qty-input" type="number" min="1" max="99" value="1" inputmode="numeric">' +
+          '<button type="button" class="btn gold" id="addToCartBtn">أضف إلى السلة</button></div>' +
       '</div></div>';
     $$("#productDetail [data-thumb]").forEach(function (b) {
       b.addEventListener("click", function () {
         if (b.dataset.thumb === "compare") {
-          toast("الرقمي ملف PDF تطبعيه بنفسك، والمطبوع يوصلك جاهزًا للدار — بدّلي الصيغة تحت الصورة لشرح كل واحد.");
+          toast("الرقمي ملف PDF للطباعة والقص في المنزل، والمطبوع منتج جاهز يصل بالتوصيل. اختر الصيغة لعرض التفاصيل.");
           return;
         }
         state.gallery = Number(b.dataset.thumb); renderProductDetail();
@@ -201,7 +201,7 @@
   function addToCart(id, variant, qty) {
     var found = state.cart.filter(function (i) { return i.id === id && i.variant === variant; })[0];
     if (found) found.qty += qty; else state.cart.push({ id: id, variant: variant, qty: qty });
-    saveCart(); toast("تزادت لسلتك يا ختي");
+    saveCart(); toast("تزادت للسلة");
   }
   function cartLines() {
     return state.cart.map(function (i) {
@@ -226,8 +226,8 @@
   function renderCart() {
     var lines = cartLines(), body = $("#cartBody"), foot = $("#cartFoot");
     if (!lines.length) {
-      body.innerHTML = '<div class="empty-state"><h3>سلتك فارغة</h3><p>شوفي المجموعات وخيّري الستايل اللي يشبه كوزينتك.</p>' +
-        '<button type="button" class="btn gold" id="emptyShopBtn">شوفي الموديلات</button></div>';
+      body.innerHTML = '<div class="empty-state"><h3>السلة فارغة</h3><p>تصفح المجموعات واختر المنتج المناسب.</p>' +
+        '<button type="button" class="btn gold" id="emptyShopBtn">تصفح المنتجات</button></div>';
       foot.innerHTML = "";
       $("#emptyShopBtn").addEventListener("click", function () { closeCart(); $("#products").scrollIntoView({ behavior: "smooth" }); });
       return;
@@ -250,8 +250,8 @@
       '<div class="row"><span>مجموع المطبوع</span><b>' + (t.unknown ? "يُعلن عند الإطلاق" : priceText(t.printed)) + '</b></div>' +
       '<div class="row"><span>التوصيل</span><b>' + (t.hasPrinted ? esc(cfg.delivery.note) : "بلا توصيل") + '</b></div>' +
       '<div class="row grand"><span>المجموع المعروف</span><span>' + (t.unknown ? "يُحسب عند إعلان الأسعار" : priceText(t.digital + t.printed)) + '</span></div></div>' +
-      '<button type="button" class="btn gold" id="checkoutBtn" style="width:100%">كمّلي طلبك</button>' +
-      '<button type="button" class="btn ghost" id="continueBtn" style="width:100%;margin-top:.5rem">زيدي شوفي موديلات أخرى</button>';
+      '<button type="button" class="btn gold" id="checkoutBtn" style="width:100%">إتمام الطلب</button>' +
+      '<button type="button" class="btn ghost" id="continueBtn" style="width:100%;margin-top:.5rem">متابعة التسوق</button>';
     $$("#cartBody [data-inc]").forEach(function (b) { b.addEventListener("click", function () { state.cart[Number(b.dataset.inc)].qty++; saveCart(); renderCart(); }); });
     $$("#cartBody [data-dec]").forEach(function (b) { b.addEventListener("click", function () {
       var i = Number(b.dataset.dec); state.cart[i].qty--; if (state.cart[i].qty < 1) state.cart.splice(i, 1); saveCart(); renderCart(); }); });
@@ -262,12 +262,12 @@
   function openCart() {
     renderCart();
     $("#cartDrawer").classList.add("open"); $("#overlay").classList.add("open");
-    $("#cartDrawer").setAttribute("aria-hidden", "false"); document.body.classList.add("no-scroll");
+    $("#cartDrawer").removeAttribute("inert"); $("#cartDrawer").setAttribute("aria-hidden", "false"); document.body.classList.add("no-scroll");
     $("#cartClose").focus();
   }
   function closeCart() {
     $("#cartDrawer").classList.remove("open"); $("#overlay").classList.remove("open");
-    $("#cartDrawer").setAttribute("aria-hidden", "true"); document.body.classList.remove("no-scroll");
+    $("#cartDrawer").setAttribute("aria-hidden", "true"); $("#cartDrawer").setAttribute("inert", ""); document.body.classList.remove("no-scroll");
   }
 
   /* ---------- الطلب ---------- */
@@ -288,7 +288,7 @@
   }
   function buildSummary(data, id) {
     var lines = cartLines(), t = totals();
-    var out = ["السلام عليكم، حبيت نطلب من رمضانيات ديزاين 🌙", "رقم الطلب: " + id, "الاسم: " + (data.name || "—"),
+    var out = ["السلام عليكم، أرغب في الطلب من متجر رمضانيات ديزاين", "رقم الطلب: " + id, "الاسم: " + (data.name || "—"),
                "الهاتف: " + (data.phone || "—"), "المنتجات:"];
     lines.forEach(function (l, i) {
       out.push((i + 1) + ". " + l.product.name + " — " + (l.item.variant === "digital" ? "رقمي PDF" : "مطبوع جاهز") +
@@ -298,10 +298,10 @@
       out.push("التوصيل: " + data.deliveryMethod + " — " + (data.wilaya || "—") + " / " + (data.commune || "—") +
         (data.address ? " / " + data.address : ""));
       out.push("رسوم التوصيل: " + cfg.delivery.note);
-      out.push("المطبوع: نخلّص عند الاستلام");
+      out.push("المطبوع: الدفع عند الاستلام");
     }
     if (lines.some(function (l) { return l.item.variant === "digital"; })) {
-      out.push("الرقمي: نخلّص بـ BaridiMob ولا CCP، والملف يتبعث بعد تأكيد الدفع");
+      out.push("الرقمي: الدفع عبر BaridiMob أو CCP، ويُرسل الملف بعد تأكيد الدفع");
     }
     out.push("المجموع المعروف: " + (t.unknown ? "يُحسب عند إعلان الأسعار" : priceText(t.digital + t.printed)));
     if (data.note) out.push("ملاحظة: " + data.note);
@@ -314,15 +314,15 @@
     if (!pendingOrderId) pendingOrderId = orderId();
     $("#orderSummary").textContent = buildSummary(formData(), pendingOrderId);
     $("#checkoutHint").textContent = hasPrinted
-      ? "طلبك فيه مطبوع يوصل للدار، على هذي نطلبوا الولاية والبلدية. تخلّصي عند الاستلام."
-      : "طلبك رقمي برك: بلا ولاية ولا عنوان ولا توصيل. تخلّصي بـ BaridiMob ولا CCP والملف يوصلك بعد التأكيد.";
+      ? "يحتوي الطلب على منتج مطبوع، لذلك نحتاج إلى الولاية والبلدية للتوصيل. الدفع عند الاستلام."
+      : "الطلب رقمي فقط، ولا يحتاج إلى عنوان أو توصيل. الدفع عبر BaridiMob أو CCP، ويُرسل الملف بعد تأكيد الدفع.";
     var wa = $("#whatsappBtn"), notice = $("#channelNotice");
     if (!cfg.whatsappNumber) {
       wa.disabled = true; wa.textContent = "واتساب يُعلن عند الإطلاق";
       notice.hidden = false;
-      notice.innerHTML = "<strong>رقم واتساب ما زال ما تحددش.</strong> تقدري تستعملي خاص تيك توك دروك بنسخ الملخص، ورقم واتساب يبان هنا عند الإطلاق.";
+      notice.innerHTML = "<strong>رقم واتساب غير متاح حاليًا.</strong> يمكن إرسال الطلب عبر خاص تيك توك بنسخ الملخص. سيظهر رقم واتساب هنا عند الإطلاق.";
     } else {
-      wa.disabled = false; wa.textContent = "ابعثي الطلب بواتساب"; notice.hidden = true;
+      wa.disabled = false; wa.textContent = "إرسال الطلب عبر واتساب"; notice.hidden = true;
     }
   }
   function validateCheckout() {
@@ -337,11 +337,11 @@
     var digits = data.phone.replace(/[\s-]/g, "").replace(/^\+213/, "0");
     mark("coPhone", /^0[567]\d{8}$/.test(digits));
     if (cartHasPrinted()) { mark("coWilaya", data.wilaya.length >= 2); mark("coCommune", data.commune.length >= 2); }
-    if (!ok) toast("كمّلي الخانات المطلوبة يا ختي باش نبعثوا الطلب");
+    if (!ok) toast("أكمل الحقول المطلوبة لإرسال الطلب");
     return ok;
   }
   function openCheckout() {
-    if (!state.cart.length) { toast("سلتك فارغة يا ختي"); return; }
+    if (!state.cart.length) { toast("السلة فارغة"); return; }
     closeCart(); pendingOrderId = orderId(); refreshCheckout();
     var d = $("#checkoutDialog");
     if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", "");
@@ -364,7 +364,12 @@
       var nav = $("#mainNav"), open = nav.classList.toggle("open");
       this.setAttribute("aria-expanded", String(open));
     });
-    $$("#mainNav a").forEach(function (a) { a.addEventListener("click", function () { $("#mainNav").classList.remove("open"); }); });
+    $$("#mainNav a").forEach(function (a) { a.addEventListener("click", function () {
+      $("#mainNav").classList.remove("open"); $("#menuBtn").setAttribute("aria-expanded", "false");
+    }); });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 1120) { $("#mainNav").classList.remove("open"); $("#menuBtn").setAttribute("aria-expanded", "false"); }
+    });
     $("#cartBtn").addEventListener("click", openCart);
     $("#cartClose").addEventListener("click", closeCart);
     $("#overlay").addEventListener("click", closeCart);
@@ -378,13 +383,13 @@
       if (!validateCheckout() || !cfg.whatsappNumber) return;
       var summary = buildSummary(formData(), pendingOrderId);
       window.open(whatsappUrl(cfg.whatsappNumber, summary), "_blank", "noopener");
-      toast("فتحنا واتساب والرسالة واجدة — ابعثيها باش يوصلنا طلبك");
+      toast("تم فتح واتساب والرسالة جاهزة للإرسال");
     });
     $("#tiktokBtn").addEventListener("click", function () {
       if (!validateCheckout()) return;
       var summary = buildSummary(formData(), pendingOrderId);
       function done() {
-        toast("تنسخ ملخص الطلب — الصقيه في خاص تيك توك يا ختي");
+        toast("تم نسخ ملخص الطلب. الصقه في خاص تيك توك");
         window.open(cfg.tiktokUrl, "_blank", "noopener");
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -413,7 +418,7 @@
       if (p) openProduct(p.id);
     }
   }).catch(function (err) {
-    $("#productGrid").innerHTML = '<div class="empty-state"><h3>تعذر تحميل الموديلات</h3><p>' + esc(err.message) +
-      '</p><button type="button" class="btn gold" onclick="location.reload()">عاودي المحاولة</button></div>';
+    $("#productGrid").innerHTML = '<div class="empty-state"><h3>تعذر تحميل المنتجات</h3><p>' + esc(err.message) +
+      '</p><button type="button" class="btn gold" onclick="location.reload()">إعادة المحاولة</button></div>';
   });
 })();
