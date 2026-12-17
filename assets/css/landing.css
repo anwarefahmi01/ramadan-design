@@ -1,17 +1,17 @@
-/* صفحات هبوط سينمائية — نظام قياسات موحّد (2026-12-17).
-   قواعد فهمي: خلفية كاملة لصفحة الهبوط، الشفاف مستطيل الكتابة فقط خلف النص،
-   سكرول يقود الكاميرا تنازليًا متناغمًا، أشكال متناسقة مع القياسات هاتفًا وحاسوبًا.
-   القياسات: عمود صفحة واحد، مستطيلات كتابة بعرض ثابت وحافة بداية واحدة،
-   عناوين وأزرار بمقاس واحد، فيديو بورتريه بنسبة مصدره بلا قص ولا تكبير مموّه،
-   صور contain بلا قص محتوى، ترقيم فصول بعدّاد متسلسل حتمًا. */
+/* صفحات هبوط سينمائية — خلفية حادة كاملة (2026-12-17، إصلاح لقطتي فهمي).
+   قواعد فهمي حرفيًا: فيديو المنتج خلفية كاملة حادة cover تملأ الشاشة هاتفًا
+   وحاسوبًا ويقوده السكرول تنازليًا متناغمًا. ممنوع تمويه الخلفية: لا محيط
+   مموّه ولا ملصق مموّه ولا backdrop blur على المشهد. الشفاف مستطيل كتابة
+   صغير شفاف حقًا خلف النص بحجمه فقط، لا بطاقة ضخمة معتمة، والنص أسفل
+   الشاشة هاتفًا وجانبًا حاسوبًا فيبقى أغلب المشهد ظاهرًا. */
 :root{
  --gutter:clamp(16px,4vw,48px);
  --page:min(1180px,calc(100vw - 2*var(--gutter)));
- --txt:min(40rem,100%);
+ --txt:min(34rem,100%);
  --txt-wide:min(62rem,100%);
  --header-h:64px;
  --gold:#E8C87E;--gold-2:#C9973F;--cream:#FFF8E8;--cream-2:#F7EFDA;
- --ink:#073B36;--rect:rgba(2,26,20,.66);--line:rgba(242,212,146,.55);
+ --ink:#073B36;--rect:rgba(2,26,20,.34);--line:rgba(242,212,146,.38);
  --radius:22px;--btn-h:54px;
  --shadow-txt:0 1px 3px rgba(0,0,0,1),0 2px 16px rgba(0,0,0,.95);
 }
@@ -24,24 +24,20 @@ a{color:var(--gold)}
  color:var(--cream);padding:.6rem 1rem;border-radius:999px}
 .skip-link:focus{top:1rem}
 
-/* الخلفية: محيط مموّه من ملصق المنتج + فيديو بورتريه حاد بنسبة 9/16 كما صُوّر،
-   بلا قص وبلا تكبير يموّه. على الحاسوب ينزاح المشهد لليسار وعمود الكتابة
-   يمينًا (بداية RTL) فلا يغطي النص عناصر المشهد المهمة. */
-.lp-ambient{position:fixed;inset:0;width:100vw;height:100dvh;object-fit:cover;z-index:-3;
- filter:blur(56px) saturate(1.25) brightness(.5);transform:scale(1.25);pointer-events:none}
-.lp-film{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);
- width:min(100vw,56.25dvh);aspect-ratio:9/16;object-fit:cover;z-index:-2;pointer-events:none;
- box-shadow:0 0 90px rgba(0,0,0,.65)}
+/* الخلفية: صورة منتج حادة cover احتياطًا، وفوقها فيديو المنتج cover يملأ
+   الشاشة كلها هاتفًا وحاسوبًا. لا تمويه إطلاقًا: إن تأخر الفيديو أو تعذّر
+   يبقى المشهد الحاد ظاهرًا، لا خلفية مموّهة. */
+.lp-poster{position:fixed;inset:0;width:100vw;height:100dvh;object-fit:cover;
+ object-position:center;z-index:-3;pointer-events:none}
+.lp-film{position:fixed;inset:0;width:100vw;height:100dvh;object-fit:cover;
+ object-position:center;z-index:-2;pointer-events:none}
 .lp-shade{position:fixed;inset:0;z-index:-1;pointer-events:none;background:transparent}
-@media (min-width:1024px){
- .lp-film{left:31%}
-}
 
 /* ترويسة سينمائية: شريط زجاجي داكن بارتفاع ثابت، أيقونة سلة SVG، لا إيموجي،
    لا تداخل مع العناوين لأن الفصول تبدأ تحتها بحشوة محسوبة. */
 .site-header{position:fixed;top:0;inset-inline:0;height:var(--header-h);z-index:60;
- background:rgba(3,20,16,.72);backdrop-filter:blur(14px) saturate(1.2);
- -webkit-backdrop-filter:blur(14px) saturate(1.2);
+ background:rgba(3,20,16,.45);backdrop-filter:blur(6px);
+ -webkit-backdrop-filter:blur(6px);
  border-bottom:1px solid rgba(242,212,146,.35)}
 .header-in{display:flex;align-items:center;justify-content:space-between;gap:1rem;
  height:var(--header-h);width:var(--page);margin-inline:auto}
@@ -63,8 +59,8 @@ a{color:var(--gold)}
 .ch{min-height:100svh;width:var(--page);margin-inline:auto;position:relative;
  display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
  gap:1.25rem;padding:calc(var(--header-h) + 2.5rem) 0 4.5rem;counter-increment:chapter}
-.ch-meta{display:flex;align-items:center;gap:.8rem;margin-bottom:1rem}
-.ch-num{display:grid;place-items:center;width:2.6rem;height:2.6rem;flex:none;border-radius:50%;
+.ch-meta{display:flex;align-items:center;gap:.8rem;margin-bottom:.65rem}
+.ch-num{display:grid;place-items:center;width:2.2rem;height:2.2rem;flex:none;border-radius:50%;
  border:1.5px solid var(--gold);color:var(--gold);font-weight:900;font-size:1.02rem;line-height:1}
 @counter-style chapter-num{system:numeric;symbols:'٠' '١' '٢' '٣' '٤' '٥' '٦' '٧' '٨' '٩';pad:2 '٠'}
 .ch-num::before{content:counter(chapter,chapter-num)}
@@ -72,27 +68,27 @@ a{color:var(--gold)}
 .ch-eyebrow{color:#FFEDBE;font-weight:900;font-size:.98rem;margin:0;text-shadow:var(--shadow-txt)}
 .ch h1,.ch h2{margin:0 0 .9rem;line-height:1.3;font-weight:900;color:#FFFDF4;
  text-shadow:0 2px 3px rgba(0,0,0,.95),0 4px 18px rgba(0,0,0,.9)}
-.ch h1{font-size:clamp(2rem,4.6vw,3.3rem)}
-.ch h2{font-size:clamp(1.72rem,3.8vw,2.55rem)}
+.ch h1{font-size:clamp(1.65rem,6.2vw,2.9rem)}
+.ch h2{font-size:clamp(1.45rem,5.2vw,2.3rem)}
 .ch h3{font-size:1.32rem;color:var(--gold);margin:0 0 .5rem;text-shadow:var(--shadow-txt)}
-.ch p,.ch li{font-size:1.06rem;line-height:1.9;color:var(--cream);text-shadow:var(--shadow-txt)}
+.ch p,.ch li{font-size:1.02rem;line-height:1.75;color:var(--cream);text-shadow:var(--shadow-txt)}
 .ch p{margin:0 0 .8rem}
-.ch .lead{font-size:1.16rem}
+.ch .lead{font-size:1.08rem}
 .ch-note{font-weight:800;color:var(--cream-2)}
-.ch-scroll{margin:1.1rem 0 0;color:var(--gold);font-weight:900;animation:chbob 2.2s ease-in-out infinite}
+.ch-scroll{margin:.7rem 0 0;color:var(--gold);font-weight:900;animation:chbob 2.2s ease-in-out infinite}
 @keyframes chbob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
 
-/* مستطيل الكتابة الشفاف فقط خلف النص، بعرض موحّد لكل الفصول. */
-.txt{width:var(--txt);background:var(--rect);
- backdrop-filter:blur(10px) saturate(1.15);-webkit-backdrop-filter:blur(10px) saturate(1.15);
- border:1.5px solid var(--line);border-radius:var(--radius);padding:1.4rem 1.5rem;
- box-shadow:0 18px 44px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,248,232,.18)}
-.txt-wide{width:var(--txt-wide)}
+/* مستطيل الكتابة: شفاف حقًا، بحجم النص فقط (fit-content)، خلف الكتابة فقط.
+   لا بطاقة ضخمة ولا تعتيم ولا تمويه؛ المشهد يظهر عبره وحوله. */
+.txt{width:var(--txt);max-width:100%;background:var(--rect);
+ border:1px solid var(--line);border-radius:18px;padding:1rem 1.1rem;
+ box-shadow:0 10px 30px rgba(0,0,0,.28)}
+.txt-wide{width:var(--txt-wide);max-width:100%}
 .txt>:last-child{margin-bottom:0}
 
 /* أزرار موحّدة: ارتفاع واحد وعروض متساوية في كل موضع. */
 .ch-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;
- width:min(34rem,100%);margin-top:1.3rem}
+ width:min(30rem,100%);margin-top:1rem}
 .btn{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:var(--btn-h);
  padding:.7rem 1.2rem;border-radius:999px;font-weight:900;text-decoration:none;text-align:center;
  border:1.5px solid rgba(232,200,126,.85);color:var(--cream);background:rgba(3,18,14,.45);
@@ -112,6 +108,19 @@ ol.ch-lines li::before{content:counter(step,arabic-indic);position:absolute;inse
  width:1.9rem;height:1.9rem;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center;
  color:var(--gold);font-weight:900;font-size:.95rem;line-height:1}
 
+/* فصل أول: صورة تعريف المنتج الرئيسية المجمعة ظاهرة من أول شاشة بجانب النص،
+   ثم كاروسال القطع فصلًا ثانيًا مباشرة. لا صور مدفونة أسفل الصفحة. */
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem;align-items:center;width:100%}
+.main-shot.hero-shot{width:min(21rem,34vw)}
+.hero-shot .gallery-frame{aspect-ratio:4/5}
+@media (max-width:860px){
+ .hero-grid{grid-template-columns:1fr;gap:1rem;justify-items:center}
+ .main-shot.hero-shot{order:-1;width:min(9.5rem,44vw)}
+ .hero-shot .gallery-frame{padding:.55rem}
+ .hero-shot .slide-label{font-size:.85rem;padding:.3rem .9rem}
+ .ch-hero{justify-content:flex-start}
+}
+
 /* تجربة تفاعلية: مسرح بنسبة ثابتة وصورة منتج contain بلا قص. */
 .lp-stage{position:relative;width:min(30rem,100%);aspect-ratio:4/5;margin-inline:auto}
 .lp-stage-set{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;
@@ -128,7 +137,7 @@ ol.ch-lines li::before{content:counter(step,arabic-indic);position:absolute;inse
 .lp-stage-fg{position:absolute;inset:0;width:100%;height:calc(100% - 4.6rem);object-fit:contain;
  filter:drop-shadow(0 30px 50px rgba(0,0,0,.55));transition:filter .6s ease}
 .lp-pillbar{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:flex;gap:.3rem;
- width:min(30rem,100%);background:rgba(3,18,14,.62);backdrop-filter:blur(8px);
+ width:min(30rem,100%);background:rgba(3,18,14,.5);
  border:1px solid rgba(232,200,126,.6);border-radius:999px;padding:.3rem}
 .lp-pillbar button{flex:1;border:0;background:transparent;color:var(--cream);font-weight:900;
  border-radius:999px;padding:.55rem .4rem;min-height:44px;white-space:nowrap;font-family:inherit;
@@ -137,7 +146,7 @@ ol.ch-lines li::before{content:counter(step,arabic-indic);position:absolute;inse
 .lp-spot{position:absolute;z-index:3;width:34px;height:34px;border-radius:50%;
  border:2px solid var(--cream);background:rgba(201,151,63,.85);cursor:pointer;padding:0}
 .lp-spot::after{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--cream)}
-.lp-spot-label{position:absolute;z-index:3;top:.4rem;inset-inline-start:.4rem;background:rgba(3,18,14,.75);
+.lp-spot-label{position:absolute;z-index:3;top:.4rem;inset-inline-start:.4rem;background:rgba(3,18,14,.55);
  color:var(--cream);border:1px solid var(--gold);border-radius:999px;padding:.35rem 1rem;
  font-weight:900;margin:0;opacity:0;transition:opacity .3s;max-width:92%}
 .lp-spot-label.show{opacity:1}
@@ -149,14 +158,14 @@ ol.ch-lines li::before{content:counter(step,arabic-indic);position:absolute;inse
 .main-shot{width:min(26rem,100%);margin:0 auto;display:flex;flex-direction:column;gap:.7rem;align-items:center}
 .main-shot a{display:block;width:100%}
 .piece-frame{display:grid;place-items:center;aspect-ratio:1/1;width:100%;padding:1.1rem;overflow:hidden;
- background:rgba(2,26,20,.45);backdrop-filter:blur(6px);border:1.5px solid var(--line);
+ background:rgba(2,26,20,.22);border:1.5px solid var(--line);
  border-radius:50% 50% var(--radius) var(--radius)/38% 38% var(--radius) var(--radius)}
 .piece-frame img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 16px 26px rgba(0,0,0,.5))}
 /* قطعة من صورة مجمعة واحدة: خلية مربعة بهامش داخلي فلا قص، الظل مخبوز */
 .piece-sprite{display:block;width:100%;height:100%;background-repeat:no-repeat}
 .ch-gallery .splide__slide{display:flex;flex-direction:column;gap:.7rem}
 .gallery-frame{display:grid;place-items:center;aspect-ratio:4/5;width:100%;
- background:rgba(2,26,20,.45);backdrop-filter:blur(6px);border:1.5px solid var(--line);
+ background:rgba(2,26,20,.22);border:1.5px solid var(--line);
  border-radius:200px 200px var(--radius) var(--radius);overflow:hidden;padding:1rem}
 .gallery-frame img{width:100%;height:100%;object-fit:contain}
 .slide-label{align-self:center;background:var(--rect);border:1px solid var(--line);border-radius:999px;
@@ -164,7 +173,7 @@ ol.ch-lines li::before{content:counter(step,arabic-indic);position:absolute;inse
 .ch-gallery .splide__arrows{position:absolute;inset-inline:0;top:38%;z-index:5;pointer-events:none}
 .ch-gallery .splide__arrow{pointer-events:auto;position:absolute;top:0;display:grid;place-items:center;
  width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);cursor:pointer;
- background:rgba(3,18,14,.72);backdrop-filter:blur(8px);color:var(--cream);padding:0}
+ background:rgba(3,18,14,.55);color:var(--cream);padding:0}
 .ch-gallery .splide__arrow svg{width:20px;height:20px;fill:currentColor}
 .ch-gallery .splide__arrow--prev{inset-inline-start:.6rem}
 .ch-gallery .splide__arrow--next{inset-inline-end:.6rem}
@@ -211,7 +220,7 @@ ol.ch-lines li::before{content:counter(step,arabic-indic);position:absolute;inse
 .ch-related{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;width:100%}
 .rel-card{text-decoration:none;color:var(--cream);display:flex;flex-direction:column;gap:.7rem}
 .rel-frame{display:grid;place-items:center;aspect-ratio:4/5;width:100%;padding:.9rem;overflow:hidden;
- background:rgba(2,26,20,.45);backdrop-filter:blur(6px);border:1.5px solid var(--line);
+ background:rgba(2,26,20,.22);border:1.5px solid var(--line);
  border-radius:160px 160px var(--radius) var(--radius)}
 .rel-frame img{width:100%;height:100%;object-fit:contain}
 .rel-meta{background:var(--rect);border:1px solid var(--line);border-radius:16px;padding:.7rem 1rem;
@@ -228,10 +237,22 @@ ol.ch-lines li::before{content:counter(step,arabic-indic);position:absolute;inse
 .ch-reveal.in{opacity:1;transform:none}
 
 @media (max-width:860px){
+ .lp-film,.lp-poster{top:var(--header-h);height:calc(100dvh - var(--header-h))}
+ .ch-note,.ch-scroll{display:none}
+ .ch .lead{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
  .main-nav{display:none}
  .lp-sticky-cta{display:inline-flex}
- .ch{padding-top:calc(var(--header-h) + 1.6rem);padding-bottom:5.5rem;justify-content:flex-end}
- .txt{padding:1.15rem}
+ .ch{padding-top:calc(var(--header-h) + 1.6rem);padding-bottom:6.4rem;justify-content:center}
+ .txt{padding:.75rem .85rem;max-width:100%}
+ .ch h1{font-size:1.38rem;line-height:1.3;margin-bottom:.5rem}
+ .ch h2{font-size:1.35rem}
+ .ch p,.ch li{font-size:.96rem;line-height:1.65}
+ .ch .lead{font-size:1rem}
+ .ch-eyebrow{font-size:.88rem}
+ .ch-meta{margin-bottom:.45rem}
+ .ch-actions{gap:.55rem;margin-top:.7rem}
+ .btn{min-height:46px}
+ .ch-note{font-size:.88rem}
  .ch-compare{grid-template-columns:1fr;gap:1.4rem}
  .ch-related{grid-template-columns:1fr;width:min(24rem,100%);margin-inline:auto}
  .lp-pillbar{border-radius:26px;flex-wrap:wrap}
@@ -239,9 +260,78 @@ ol.ch-lines li::before{content:counter(step,arabic-indic);position:absolute;inse
  .btn{font-size:.95rem;padding:.65rem .6rem}
 }
 @media (prefers-reduced-motion:reduce){
- .lp-film,.lp-ambient{display:none}
- body{background:linear-gradient(180deg,var(--ink),#04150f)}
+ .lp-film{display:none}
  .ch-reveal{opacity:1;transform:none;transition:none}
  .ch-scroll{animation:none}
  .lp-stage-set,.lp-stage-light,.lp-stage-fg{transition:none}
+}
+
+/* عجلة كاروسال دائرية دوّارة: القطع حول مركز، الأمامية كبيرة واضحة والبقية
+   أصغر حولها. دوران تلقائي ناعم وبالسحب والأسهم والضغط على قطعة. */
+.wheel{position:relative;width:min(62rem,100%);height:min(62svh,540px);min-height:380px;
+ margin-inline:auto;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.wheel:active{cursor:grabbing}
+.wheel-ring{position:absolute;left:50%;top:42%;width:min(78%,640px);aspect-ratio:2.15/1;
+ transform:translate(-50%,-50%);border:1.5px dashed rgba(232,200,126,.45);border-radius:50%;
+ pointer-events:none}
+.wheel-item{position:absolute;left:50%;top:42%;width:clamp(64px,9vw,92px);aspect-ratio:1/1;
+ padding:0;border:0;background:transparent;cursor:pointer;will-change:transform,opacity;
+ transform:translate(-50%,-50%)}
+.wheel-item .piece-frame{width:100%;height:100%;padding:.2rem;border-radius:0;
+ background:transparent;border:0;filter:drop-shadow(0 14px 22px rgba(0,0,0,.55))}
+.wheel-item:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:50%}
+.wheel-label{position:absolute;left:50%;bottom:.2rem;transform:translateX(-50%);
+ margin:0;white-space:nowrap;z-index:60}
+.wheel-arrow{position:absolute;top:42%;transform:translateY(-50%);z-index:60;
+ display:grid;place-items:center;width:48px;height:48px;border-radius:50%;
+ border:1.5px solid var(--line);background:rgba(3,18,14,.55);color:var(--cream);
+ font-size:1.7rem;line-height:1;cursor:pointer;font-family:inherit}
+.wheel-prev{inset-inline-start:.4rem}
+.wheel-next{inset-inline-end:.4rem}
+@media (max-width:860px){
+ .wheel{height:min(46svh,420px);min-height:330px}
+ .wheel-ring{width:88%}
+ .wheel-item{width:clamp(58px,16vw,72px)}
+}
+
+/* تهدئة بصرية (2026-12-17): الفصل الأول فيديو المنتج وحده تعريفًا بلا صورة
+   مكررة، عنوان ووصف قصير في مستطيل شفاف ضيق أسفل الشاشة وأزرار تحته.
+   العجلة كبيرة في الوسط بلا صندوق نص. بقية الفصول مستطيل ضيق ونص قصير. */
+:root{--txt:min(27rem,100%);--txt-wide:min(44rem,100%);--rect:rgba(2,26,20,.42)}
+.txt{padding:.85rem 1rem;border-radius:16px}
+.ch{gap:1rem}
+.ch h1{font-size:clamp(1.5rem,4.6vw,2.3rem)}
+.ch h2{font-size:clamp(1.3rem,4vw,1.9rem)}
+.ch p,.ch li{font-size:.98rem;line-height:1.65}
+.ch-hero{justify-content:flex-end;padding-bottom:5.2rem}
+.txt-hero{width:min(26rem,100%)}
+.txt-hero .lead{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0}
+.hero-actions{width:min(26rem,100%);margin-top:.2rem}
+.ch-head{align-self:center;text-align:center}
+.ch-head .ch-meta{justify-content:center;margin-bottom:.3rem}
+.ch-head h2{font-size:clamp(1.2rem,3.4vw,1.6rem);margin:0}
+.ch-wheel{justify-content:flex-start;padding-top:calc(var(--header-h) + 1.2rem)}
+.ch-wheel .wheel{height:min(74svh,620px);min-height:440px;width:min(72rem,100%)}
+.ch-wheel .wheel-item{width:clamp(84px,11vw,124px)}
+.ch-wheel .wheel-ring{width:min(84%,760px)}
+@media (max-width:860px){
+ .ch-hero{padding-bottom:6.8rem}
+ .txt-hero{width:100%}
+ .hero-actions{width:100%}
+ .ch h1{font-size:1.32rem}
+ .ch-wheel .wheel{height:min(68svh,560px);min-height:420px}
+ .ch-wheel .wheel-item{width:clamp(72px,20vw,92px)}
+ .ch-wheel .wheel-ring{width:96%}
+}
+
+/* ضبط أخير بعد نظر اللقطات: مستطيل أضيق وأدكن قليلًا حتى لا يقرأ رماديًا
+   فوق قائمة فاتحة، وعجلة هاتف لا تختبئ خلف زر الطلب الثابت. */
+:root{--rect:rgba(2,26,20,.58)}
+.txt-hero{background:rgba(2,26,20,.5)}
+@media (max-width:860px){
+ .txt-hero{width:min(20.5rem,88%)}
+ .hero-actions{width:min(20.5rem,88%)}
+ .txt-hero .ch-eyebrow{font-size:.82rem}
+ .ch-wheel .wheel{height:min(62svh,520px);min-height:400px}
+ .wheel-label{bottom:3.4rem}
 }
