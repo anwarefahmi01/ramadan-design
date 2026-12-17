@@ -141,8 +141,8 @@ stage.querySelectorAll('[data-stage]').forEach(function(b){b.addEventListener('c
 /* كشف تمرير متدرج + نقاط تفاصيل */
 (function(){var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!reduced&&'IntersectionObserver' in window){
- var els=document.querySelectorAll('section.block .card,section.block .rel-card,section.block details,section.block .lp-table-wrap');
- els.forEach(function(e,i){e.classList.add('reveal');e.style.transitionDelay=(i%3)*90+'ms'});
+ var els=document.querySelectorAll('.ch-reveal');
+ 
  var ob=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');ob.unobserve(x.target)}})},{threshold:.12});
  els.forEach(function(e){ob.observe(e)});
 }
