@@ -547,3 +547,43 @@ h2{line-height:1.4}
 }
 
 [hidden]{display:none!important}
+
+/* ===== خطوط عربية مستضافة ذاتيًا (OFL) ===== */
+@font-face{font-family:Cairo;font-style:normal;font-weight:400 1000;font-display:swap;src:url(../fonts/cairo-arabic.woff2) format("woff2")}
+@font-face{font-family:Amiri;font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/amiri-arabic.woff2) format("woff2")}
+/* ===== سحر أصلي: انتقال صفحات وكشف تمرير وتوهج فانوس ===== */
+@view-transition{navigation:auto}
+@media (prefers-reduced-motion:no-preference){
+  ::view-transition-old(root){animation:magic-fade .25s ease both}
+  ::view-transition-new(root){animation:magic-fade .35s ease both reverse}
+  @keyframes magic-fade{to{opacity:0}}
+  @supports (animation-timeline:view()){
+    .product-card,.niche-card,.dz-card,.step-card,.trust-item{animation:magic-rise linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+    @keyframes magic-rise{from{opacity:0;transform:translateY(26px) scale(.985)}to{opacity:1;transform:none}}
+  }
+  .lantern{animation:sway 5s ease-in-out infinite}
+  .hero::before{animation:magic-twinkle 3.4s ease-in-out infinite alternate}
+  @keyframes magic-twinkle{from{opacity:.45}to{opacity:1}}
+  .product-card,.niche-card{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+  .product-card:hover,.niche-card:hover{border-color:var(--gold)}
+  .btn{transition:transform .18s ease,box-shadow .18s ease}
+  .btn:hover{transform:translateY(-2px)}
+  .btn:active{transform:scale(.97)}
+}
+/* معرض المنتج Splide + PhotoSwipe */
+.gallery-slider{border-radius:22px;overflow:hidden;border:2px solid var(--line);background:var(--sage)}
+.gallery-slider .splide__slide img{width:100%;height:min(520px,62vh);object-fit:cover;display:block}
+.gallery-slider .splide__arrow{background:rgba(7,59,54,.85);opacity:1}
+.gallery-slider .splide__arrow svg{fill:#F7EFDA}
+.gallery-slider .splide__pagination__page.is-active{background:var(--gold)}
+.gallery-zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+.gallery-slider{position:relative}
+.gallery-slider .splide__arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;z-index:2}
+.gallery-slider .splide__arrow--prev{inset-inline-start:.6rem}
+.gallery-slider .splide__arrow--next{inset-inline-end:.6rem}
+.gallery-slider .splide__arrow svg{width:20px;height:20px}
+.gallery-slider .splide__pagination{position:absolute;bottom:.6rem;inset-inline:0;display:flex;justify-content:center;gap:.35rem;padding:0;margin:0;list-style:none;z-index:2}
+.gallery-slider .splide__pagination__page{width:10px;height:10px;border-radius:50%;border:0;background:rgba(247,239,218,.65);padding:0;cursor:pointer}
