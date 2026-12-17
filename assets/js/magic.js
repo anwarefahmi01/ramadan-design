@@ -89,33 +89,53 @@
   };
 })();
 
-/* ===== مشهد سينمائي: الفيديو نفسه خلفية تقاد بالتمرير ===== */
+/* ===== كاميرا سكرول متناغمة تنازليًا =====
+   تمرير لأسفل = كاميرا تتقدم/تهبط في المشهد باتجاه واحد، وتمر لأعلى يعيدها بنعومة.
+   منحنى إيقاعي رتيب: f(p)=p−A·sin(2πnp)/(2πn)، سرعته 1−A·cos(2πnp):
+   يبطئ عند محطات النص (p=0,1/n,…,1) ويسرع بينها، بلا توقف وبلا عكس وبلا قفز.
+   تخميد أسي بثابت زمني مستقل عن معدل الإطارات، ودمج قفزات الفيديو أثناء seeking. */
+function scrollCam(video, progressFn, chapters){
+  if(!video) return;
+  video.removeAttribute("autoplay"); video.removeAttribute("loop");
+  try{ video.pause(); }catch(e){}
+  var A=0.55, TAU=0.20, lastSeek=0, duration=0, target=0, current=0, raf=null, last=0, ready=false;
+  function curve(p){
+    p=Math.min(1,Math.max(0,p));
+    return p - A*Math.sin(2*Math.PI*chapters*p)/(2*Math.PI*chapters);
+  }
+  function update(){
+    if(!duration) return;
+    target=curve(progressFn())*Math.max(0,duration-0.05);
+    if(!raf){ last=performance.now(); raf=requestAnimationFrame(tick); }
+  }
+  function tick(now){
+    var dt=Math.min(1,(now-last)/1000||0.016); last=now;
+    current+=(target-current)*(1-Math.exp(-dt/TAU));
+    if(Math.abs(target-current)<0.004) current=target;
+    if(ready && !video.seeking && now-lastSeek>40 && Math.abs(video.currentTime-current)>0.03){
+      lastSeek=now; try{ video.currentTime=current; }catch(e){}
+    }
+    window.__scrollCam={progress:progressFn(),target:target,current:current,videoTime:video.currentTime};
+    if(Math.abs(target-current)>0.004 || video.seeking){ raf=requestAnimationFrame(tick); }
+    else raf=null;
+  }
+  video.addEventListener("loadedmetadata",function(){ duration=video.duration||0; ready=true; current=target=curve(progressFn())*Math.max(0,duration-0.05); update(); });
+  video.addEventListener("canplay",function(){ ready=true; update(); });
+  window.addEventListener("scroll",update,{passive:true});
+  window.addEventListener("resize",update);
+  update();
+}
+
+/* واجهة المتجر: سكرول الواجهة يقود الكاميرا عبر 3 محطات: فوانيس، ثلاجة وجرار، مائدة شاي */
 (function(){
   var hero=document.querySelector(".hero.cine"), video=document.getElementById("cineVideo");
   if(!hero||!video) return;
   if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){ video.removeAttribute("src"); return; }
-  var duration=0, target=0, current=0, raf=null, ready=false;
-  function ease(p){ /* إقامة 65% وحركة 35%: منحنى رتيب */
-    var chapters=3, seg=Math.min(chapters-1,Math.floor(p*chapters)), local=p*chapters-seg;
-    var move=local<0.65?0:(local-0.65)/0.35;
-    move=move*move*(3-2*move);
-    return (seg+move)/chapters;
-  }
-  function progress(){
-    var r=hero.getBoundingClientRect(), total=hero.offsetHeight-window.innerHeight;
-    return total>0?Math.min(1,Math.max(0,-r.top/total)):0;
-  }
-  function tick(){
-    current+=(target-current)*0.12; /* تخميد */
-    if(ready&&Math.abs(video.currentTime-current)>0.015){ try{video.currentTime=current;}catch(e){} }
-    if(Math.abs(target-current)>0.01){ raf=requestAnimationFrame(tick); } else { raf=null; }
-  }
-  function update(){ if(!duration) return; target=ease(progress())*Math.max(0,duration-0.05); if(!raf) raf=requestAnimationFrame(tick); }
-  video.addEventListener("loadedmetadata",function(){ duration=video.duration||0; ready=true; update(); });
-  video.addEventListener("canplay",function(){ ready=true; update(); });
-  window.addEventListener("scroll",update,{passive:true});
-  window.addEventListener("resize",update);
-  /* تحميل كسول: يبدأ التحميل عند اقتراب الواجهة */
+  var total=0; function measure(){ total=hero.offsetHeight-window.innerHeight; }
+  measure(); window.addEventListener("resize",measure);
+  scrollCam(video,function(){
+    return total>0?Math.min(1,Math.max(0,window.scrollY/total)):0;
+  },3);
   if("IntersectionObserver" in window){
     new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ video.preload="auto"; video.load(); } }); },{rootMargin:"200px"}).observe(hero);
   } else { video.preload="auto"; }

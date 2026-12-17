@@ -5,7 +5,7 @@
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var saveData = navigator.connection && navigator.connection.saveData;
   var video = document.querySelector(".lp-hero-video");
-  if (video && (reduced || saveData)) { video.removeAttribute("autoplay"); video.pause(); video.remove(); }
+  if (video && (reduced || saveData)) { video.removeAttribute("autoplay"); video.pause(); video.remove(); video = null; }
 
   /* قياس نقرات الطلب محليًا على جهاز الزائر فقط */
   function track(name) {
@@ -150,3 +150,55 @@ var label=document.querySelector('.lp-spot-label');
 document.querySelectorAll('.lp-spot').forEach(function(b){b.addEventListener('click',function(){
  if(label){label.textContent=b.dataset.spot;label.classList.add('show')}
 })});})();
+
+/* ===== كاميرا سكرول متناغمة تنازليًا =====
+   تمرير لأسفل = كاميرا تتقدم/تهبط في المشهد باتجاه واحد، وتمر لأعلى يعيدها بنعومة.
+   منحنى إيقاعي رتيب: f(p)=p−A·sin(2πnp)/(2πn)، سرعته 1−A·cos(2πnp):
+   يبطئ عند محطات النص (p=0,1/n,…,1) ويسرع بينها، بلا توقف وبلا عكس وبلا قفز.
+   تخميد أسي بثابت زمني مستقل عن معدل الإطارات، ودمج قفزات الفيديو أثناء seeking. */
+function scrollCam(video, progressFn, chapters){
+  if(!video) return;
+  video.removeAttribute("autoplay"); video.removeAttribute("loop");
+  try{ video.pause(); }catch(e){}
+  var A=0.55, TAU=0.20, lastSeek=0, duration=0, target=0, current=0, raf=null, last=0, ready=false;
+  function curve(p){
+    p=Math.min(1,Math.max(0,p));
+    return p - A*Math.sin(2*Math.PI*chapters*p)/(2*Math.PI*chapters);
+  }
+  function update(){
+    if(!duration) return;
+    target=curve(progressFn())*Math.max(0,duration-0.05);
+    if(!raf){ last=performance.now(); raf=requestAnimationFrame(tick); }
+  }
+  function tick(now){
+    var dt=Math.min(1,(now-last)/1000||0.016); last=now;
+    current+=(target-current)*(1-Math.exp(-dt/TAU));
+    if(Math.abs(target-current)<0.004) current=target;
+    if(ready && !video.seeking && now-lastSeek>40 && Math.abs(video.currentTime-current)>0.03){
+      lastSeek=now; try{ video.currentTime=current; }catch(e){}
+    }
+    window.__scrollCam={progress:progressFn(),target:target,current:current,videoTime:video.currentTime};
+    if(Math.abs(target-current)>0.004 || video.seeking){ raf=requestAnimationFrame(tick); }
+    else raf=null;
+  }
+  video.addEventListener("loadedmetadata",function(){ duration=video.duration||0; ready=true; current=target=curve(progressFn())*Math.max(0,duration-0.05); update(); });
+  video.addEventListener("canplay",function(){ ready=true; update(); });
+  window.addEventListener("scroll",update,{passive:true});
+  window.addEventListener("resize",update);
+  update();
+}
+
+/* صفحة الهبوط: سكرول الصفحة كلها يقود كاميرا المنتج تنازليًا عبر 4 محطات نص */
+(function(){
+  var video=document.querySelector(".lp-hero-video");
+  if(!video) return;
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+     (navigator.connection && navigator.connection.saveData)) return;
+  video.preload="auto";
+  var total=0; function measure(){ total=document.documentElement.scrollHeight-window.innerHeight; }
+  measure(); window.addEventListener("resize",measure);
+  window.addEventListener("load",measure); setTimeout(measure,2500);
+  scrollCam(video,function(){
+    return total>0?Math.min(1,Math.max(0,window.scrollY/total)):0;
+  },4);
+})();
