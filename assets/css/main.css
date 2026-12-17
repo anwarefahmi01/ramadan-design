@@ -636,3 +636,21 @@ h2{line-height:1.4}
  .cine-card h1{font-size:2.15rem}
  .cine-card .lead{font-size:1rem}
 }
+
+/* ألوان المنتج (صفحة واحدة لكل منتج): رقائق ألوان في البطاقة تفتح صفحة
+   المنتج باللون مختارًا، ومبدّل ألوان في نافذة المنتج يبدّل الصور والاسم والسلة. */
+.color-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:.2rem 0 .7rem}
+.color-chip{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;
+ padding:.4rem .8rem;border-radius:999px;border:1.5px solid var(--line);
+ background:#fff;color:var(--teal-dark);font-weight:800;font-size:.9rem;text-decoration:none}
+.color-chip:hover{border-color:var(--gold)}
+.color-swatch{width:20px;height:20px;flex:none;border-radius:50%;background:var(--sw);
+ border:2px solid rgba(7,59,54,.25)}
+.color-switch{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0 .4rem}
+.color-btn{display:inline-flex;align-items:center;gap:.5rem;min-height:48px;flex:1 1 auto;
+ justify-content:center;padding:.5rem .8rem;border-radius:999px;cursor:pointer;
+ border:2px solid var(--line);background:#fff;color:var(--teal-dark);
+ font-family:inherit;font-weight:900;font-size:.95rem}
+.color-btn[aria-pressed="true"]{border-color:var(--gold);background:#FFF6DE;
+ box-shadow:0 0 0 3px rgba(227,185,92,.35)}
+.color-btn:focus-visible,.color-chip:focus-visible{outline:2px solid var(--gold);outline-offset:2px}

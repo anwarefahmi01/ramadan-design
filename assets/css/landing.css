@@ -342,12 +342,12 @@ ol.ch-lines li::before{content:counter(step,arabic-indic);position:absolute;inse
    عمود فيديو بنسبة مصدره 9/16 كاملة بلا قص ولا تكبير، مزاح لليسار بعيدًا
    عن مستطيل الكتابة، وحوله لون المنتج الداكن. هاتفًا cover كما هو. */
 @media (min-width:861px){
- body[data-product-id="fridge-dates-coffee-set"]{background:radial-gradient(120% 90% at 38% 45%,#3a2413,#170d06 75%)}
- body[data-product-id="fridge-pink-sweets-set"]{background:radial-gradient(120% 90% at 38% 45%,#4a1f33,#1d0a14 75%)}
- body[data-product-id="fridge-dates-coffee-set"] .lp-film,
- body[data-product-id="fridge-dates-coffee-set"] .lp-poster,
- body[data-product-id="fridge-pink-sweets-set"] .lp-film,
- body[data-product-id="fridge-pink-sweets-set"] .lp-poster{
+ body[data-color-id="dates-coffee"]{background:radial-gradient(120% 90% at 38% 45%,#3a2413,#170d06 75%)}
+ body[data-color-id="pink-sweets"]{background:radial-gradient(120% 90% at 38% 45%,#4a1f33,#1d0a14 75%)}
+ body[data-color-id="dates-coffee"] .lp-film,
+ body[data-color-id="dates-coffee"] .lp-poster,
+ body[data-color-id="pink-sweets"] .lp-film,
+ body[data-color-id="pink-sweets"] .lp-poster{
   inset:auto;top:0;left:38%;transform:translateX(-50%);
   width:min(100vw,calc(100dvh * .5625));height:100dvh;object-fit:cover;object-position:center}
 }
@@ -355,3 +355,27 @@ ol.ch-lines li::before{content:counter(step,arabic-indic);position:absolute;inse
 .lp-sticky-cta{width:auto}
 /* قطع العجلة عند الطرفين كانت تفيض 1px عن عرض الهاتف أثناء الدوران */
 .wheel{overflow:clip}
+
+/* مبدّل ألوان المنتج (صفحة واحدة لكل منتج): أزرار موحدة بعينة لون واسم،
+   المختار بإطار ذهبي، لمس ≥44px، يعمل في الهيرو وفي صندوق الطلب متزامنًا. */
+.color-current{margin:0 0 .35rem;font-weight:900;color:#FFEDBE;text-shadow:var(--shadow-txt)}
+.color-switch-label{margin:.7rem 0 .4rem;font-weight:900;color:var(--gold);text-shadow:var(--shadow-txt)}
+.color-switch{display:flex;flex-wrap:wrap;gap:.5rem}
+.color-btn{display:inline-flex;align-items:center;gap:.5rem;min-height:48px;flex:1 1 auto;
+ justify-content:center;padding:.5rem .8rem;border-radius:999px;cursor:pointer;
+ border:1.5px solid rgba(247,240,220,.4);background:rgba(3,18,14,.45);color:var(--cream);
+ font-family:inherit;font-weight:900;font-size:.95rem;line-height:1.3}
+.color-btn .color-swatch{width:22px;height:22px;flex:none;border-radius:50%;
+ background:var(--sw);border:2px solid rgba(255,253,244,.85);
+ box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.color-btn[aria-pressed="true"]{border-color:var(--gold);background:rgba(201,151,63,.22);
+ color:#FFEDBE;box-shadow:0 0 0 2px rgba(232,200,126,.45)}
+.color-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.order-switch .color-btn{flex:1 1 30%}
+.hero-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem;margin-top:.65rem}
+.hero-switch .color-btn{flex-direction:column;gap:.3rem;min-height:58px;padding:.45rem .3rem;
+ font-size:.82rem;text-align:center}
+@media (max-width:860px){
+ .color-btn{min-height:46px;font-size:.9rem;padding:.45rem .6rem}
+ .hero-switch .color-btn{font-size:.78rem}
+}
