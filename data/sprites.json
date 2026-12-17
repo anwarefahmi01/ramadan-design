@@ -1,0 +1,74 @@
+{
+ "fridge-teal-set": {
+  "src": "assets/img/pieces-fridge-teal-set-sprite.webp",
+  "cols": 4,
+  "rows": 4,
+  "count": 13
+ },
+ "fridge-dates-coffee-set": {
+  "src": "assets/img/pieces-fridge-dates-coffee-set-sprite.webp",
+  "cols": 4,
+  "rows": 4,
+  "count": 13
+ },
+ "fridge-pink-sweets-set": {
+  "src": "assets/img/pieces-fridge-pink-sweets-set-sprite.webp",
+  "cols": 4,
+  "rows": 4,
+  "count": 13
+ },
+ "spice-labels-green": {
+  "src": "assets/img/pieces-spice-labels-green-sprite.webp",
+  "cols": 4,
+  "rows": 3,
+  "count": 11
+ },
+ "spice-labels-brown": {
+  "src": "assets/img/pieces-spice-labels-brown-sprite.webp",
+  "cols": 4,
+  "rows": 3,
+  "count": 11
+ },
+ "spice-labels-pink": {
+  "src": "assets/img/pieces-spice-labels-pink-sprite.webp",
+  "cols": 4,
+  "rows": 3,
+  "count": 11
+ },
+ "fridge-set:green-gold": {
+  "src": "assets/img/pieces-fridge-teal-set-sprite.webp",
+  "cols": 4,
+  "rows": 4,
+  "count": 13
+ },
+ "fridge-set:dates-coffee": {
+  "src": "assets/img/pieces-fridge-dates-coffee-set-sprite.webp",
+  "cols": 4,
+  "rows": 4,
+  "count": 13
+ },
+ "fridge-set:pink-sweets": {
+  "src": "assets/img/pieces-fridge-pink-sweets-set-sprite.webp",
+  "cols": 4,
+  "rows": 4,
+  "count": 13
+ },
+ "spice-labels:green-gold": {
+  "src": "assets/img/pieces-spice-labels-green-sprite.webp",
+  "cols": 4,
+  "rows": 3,
+  "count": 11
+ },
+ "spice-labels:brown": {
+  "src": "assets/img/pieces-spice-labels-brown-sprite.webp",
+  "cols": 4,
+  "rows": 3,
+  "count": 11
+ },
+ "spice-labels:pink": {
+  "src": "assets/img/pieces-spice-labels-pink-sprite.webp",
+  "cols": 4,
+  "rows": 3,
+  "count": 11
+ }
+}
