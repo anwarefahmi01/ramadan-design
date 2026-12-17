@@ -121,10 +121,19 @@ ol.ch-lines li::before{content:counter(step);position:absolute;inset-inline-star
  .lp-stage-set,.lp-stage-light,.lp-stage-fg{transition:none}
 }
 
-/* قاعدة فهمي: الشفاف مستطيل الكتابة فقط بحجم النص، بقية المشهد صافية */
-.txt{background:rgba(3,20,16,.42);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
- border:1px solid rgba(232,200,126,.28);border-radius:22px;padding:1.1rem 1.25rem;
+/* قاعدة فهمي: الشفاف مستطيل الكتابة فقط بحجم النص، بقية المشهد صافية.
+   تباين مضمون: مستطيل مميز الحدود فوق أي إطار، نص فاتح بظل قوي،
+   بلا تعتيم على كامل الخلفية (.lp-shade تبقى شفافة). */
+.txt{background:rgba(2,26,20,.66);backdrop-filter:blur(10px) saturate(1.15);-webkit-backdrop-filter:blur(10px) saturate(1.15);
+ border:1.5px solid rgba(242,212,146,.55);border-radius:22px;padding:1.1rem 1.25rem;
+ box-shadow:0 18px 44px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,248,232,.18);
  width:fit-content;max-width:min(40rem,100%)}
+.ch .txt h1,.ch .txt h2,.ch .txt h3{color:#FFFDF4;
+ text-shadow:0 2px 3px rgba(0,0,0,.95),0 4px 18px rgba(0,0,0,.9),0 0 34px rgba(0,0,0,.65)}
+.ch .txt .ch-eyebrow{color:#FFEDBE;text-shadow:0 1px 3px rgba(0,0,0,1),0 2px 14px rgba(0,0,0,.95)}
+.ch .txt p,.ch .txt li{color:#FFF8E8;
+ text-shadow:0 1px 3px rgba(0,0,0,1),0 2px 16px rgba(0,0,0,.95)}
+.ch .txt .ch-note{color:#F7EFDA}
 .txt-wide{max-width:min(56rem,100%);width:auto}
 .txt h1,.txt h2{margin-top:0}
 .ch .txt p:last-child,.ch .txt li:last-child{margin-bottom:0}
