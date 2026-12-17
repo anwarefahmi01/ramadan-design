@@ -587,3 +587,40 @@ h2{line-height:1.4}
 .gallery-slider .splide__arrow svg{width:20px;height:20px}
 .gallery-slider .splide__pagination{position:absolute;bottom:.6rem;inset-inline:0;display:flex;justify-content:center;gap:.35rem;padding:0;margin:0;list-style:none;z-index:2}
 .gallery-slider .splide__pagination__page{width:10px;height:10px;border-radius:50%;border:0;background:rgba(247,239,218,.65);padding:0;cursor:pointer}
+
+/* ===== مشهد فيديو سينمائي في الخلفية (طلب فهمي) ===== */
+.hero.cine{position:relative;height:280svh;background:#06231f;overflow:visible}
+.cine-stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.cine-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.cine-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,26,22,.55),rgba(4,26,22,.12) 55%,rgba(4,26,22,.28)),linear-gradient(0deg,rgba(4,26,22,.55),transparent 45%)}
+.hero.cine .hero-grid{position:sticky;top:0;height:100svh;margin-top:-100svh;align-items:center;padding-block:5.5rem 3rem;z-index:2}
+.cine-card{background:rgba(5,28,24,.20);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(201,151,63,.55);border-radius:26px;padding:clamp(1.1rem,3vw,2rem);color:#FFF8E8;text-shadow:0 1px 10px rgba(0,0,0,.55)}
+.cine-card h1{color:#FFF8E8}.cine-card h1 .decor{color:#E8C87E}
+.cine-card .lead{color:#F3EAD2}.cine-card .eyebrow{color:#E8C87E}
+.cine-card .badge{background:rgba(5,28,24,.35);color:#FFF8E8;border-color:rgba(232,200,126,.5)}
+.cine-card .hero-table{color:#F3EAD2}
+.hero.cine .hero-media .frame{box-shadow:0 24px 60px rgba(0,0,0,.45)}
+@media (max-width:760px){
+  .hero.cine{height:240svh}
+  .hero.cine .hero-grid{grid-template-columns:1fr;align-content:end;padding-block:4.5rem 1.2rem;gap:1rem}
+  .hero.cine .hero-media{display:none}
+  .cine-card{padding:1.1rem}
+  .cine-shade{background:linear-gradient(0deg,rgba(4,26,22,.72),rgba(4,26,22,.08) 60%)}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero.cine{height:auto}
+  .cine-stage{position:absolute;inset:0;height:100%}
+  .hero.cine .hero-grid{position:relative;height:auto;margin-top:0}
+  .cine-video{display:none}
+  .cine-stage{background:url(../video/hero-cinematic-poster.webp) center/cover no-repeat}
+}
+.cine-card .btn.ghost{color:#FFF8E8;border-color:rgba(232,200,126,.7);background:rgba(5,28,24,.30)}
+.cine-card .hero-table{background:transparent}
+@media (max-width:760px){
+  .hero.cine .hero-grid{align-content:center;padding-block:6rem 1rem}
+  .cine-card h1{font-size:2rem;line-height:1.25}
+  .cine-card .lead{font-size:.98rem}
+  .cine-card .hero-table{display:none}
+  .cine-card .hero-points{gap:.35rem}
+  .cine-card .badge{font-size:.78rem;padding:.3rem .6rem}
+}
