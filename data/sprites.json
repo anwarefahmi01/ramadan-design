@@ -70,5 +70,23 @@
   "cols": 4,
   "rows": 3,
   "count": 11
+ },
+ "fridge-set:navy-silver": {
+  "src": "assets/img/pieces-fridge-navy-silver-set-sprite.webp",
+  "cols": 4,
+  "rows": 4,
+  "count": 13
+ },
+ "fridge-set:burgundy-gold": {
+  "src": "assets/img/pieces-fridge-burgundy-gold-set-sprite.webp",
+  "cols": 4,
+  "rows": 4,
+  "count": 13
+ },
+ "fridge-set:turquoise-cream": {
+  "src": "assets/img/pieces-fridge-turquoise-cream-set-sprite.webp",
+  "cols": 4,
+  "rows": 3,
+  "count": 12
  }
 }
